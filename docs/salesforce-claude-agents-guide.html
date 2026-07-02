@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salesforce Claude Code Multi-Agent System — User Guide</title>
+<style>
+  :root {
+    --sf-blue: #0176d3;
+    --sf-dark: #032d60;
+    --sf-light: #f3f3f3;
+    --sf-accent: #ffb75d;
+    --sf-green: #2e844a;
+    --sf-red: #c23934;
+    --sf-orange: #dd7a01;
+    --sf-teal: #0b7477;
+    --text: #181818;
+    --muted: #444;
+    --border: #d8dde6;
+    --card-shadow: 0 2px 12px rgba(1,118,211,0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f8fafc;
+    color: var(--text);
+    line-height: 1.65;
+  }
+  /* Navigation */
+  nav {
+    background: var(--sf-dark);
+    color: #fff;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    height: 56px;
+  }
+  nav .logo { font-size: 1.1rem; font-weight: 700; color: #fff; white-space: nowrap; }
+  nav .logo span { color: var(--sf-accent); }
+  nav a { color: #cce5ff; text-decoration: none; font-size: 0.87rem; white-space: nowrap; }
+  nav a:hover { color: #fff; }
+  nav .spacer { flex: 1; }
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--sf-dark) 0%, var(--sf-blue) 60%, var(--sf-teal) 100%);
+    color: #fff;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+  .hero h1 span { color: var(--sf-accent); }
+  .hero p { font-size: 1.15rem; opacity: 0.88; max-width: 680px; margin: 0 auto 2rem; }
+  .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sf-accent);
+    color: var(--sf-dark);
+    padding: 0.75rem 2rem;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.6);
+    color: #fff;
+    padding: 0.7rem 1.8rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  /* Layout */
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 4rem 0; }
+  section:nth-child(even) { background: #fff; }
+  h2 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--sf-dark);
+    margin-bottom: 0.5rem;
+  }
+  h2::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 4px;
+    background: var(--sf-blue);
+    margin-top: 0.4rem;
+    border-radius: 2px;
+  }
+  .section-intro { color: var(--muted); font-size: 1.05rem; margin-bottom: 2.5rem; max-width: 760px; }
+  h3 { font-size: 1.2rem; font-weight: 700; color: var(--sf-dark); margin-bottom: 0.6rem; }
+  h4 { font-size: 1rem; font-weight: 600; color: var(--muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  /* Stream Cards */
+  .streams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .stream-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stream-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(1,118,211,0.15); }
+  .stream-card-header {
+    padding: 1.5rem;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .stream-card-header .icon { font-size: 1.8rem; }
+  .s1 { background: linear-gradient(135deg, #c23934, #8b1b18); }
+  .s2 { background: linear-gradient(135deg, #0b7477, #054e50); }
+  .s3 { background: linear-gradient(135deg, #0176d3, #032d60); }
+  .s4 { background: linear-gradient(135deg, #2e844a, #1a4f2d); }
+  .stream-card-body { padding: 1.5rem; }
+  .stream-card-body p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    background: var(--sf-light);
+    color: var(--sf-dark);
+    padding: 0.2rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .cmd-badge {
+    display: inline-block;
+    background: var(--sf-dark);
+    color: #7ec8ff;
+    padding: 0.2rem 0.7rem;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    margin-top: 0.8rem;
+  }
+  /* Code blocks */
+  pre {
+    background: #1e2634;
+    color: #a8d8ff;
+    padding: 1.25rem 1.5rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 1rem 0;
+  }
+  code.inline {
+    background: #e8f0ff;
+    color: var(--sf-dark);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-family: 'Courier New', monospace;
+  }
+  /* Use-case cards */
+  .use-case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .use-case-card {
+    background: #fff;
+    border-radius: 10px;
+    border-left: 5px solid var(--sf-blue);
+    padding: 1.5rem;
+    box-shadow: var(--card-shadow);
+  }
+  .use-case-card.coe { border-left-color: #8d44ad; }
+  .use-case-card.si { border-left-color: var(--sf-teal); }
+  .use-case-card.arch { border-left-color: var(--sf-orange); }
+  .use-case-card.dev { border-left-color: var(--sf-green); }
+  .persona-chip {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.8rem;
+  }
+  .chip-coe { background: #f0e6ff; color: #8d44ad; }
+  .chip-si { background: #e0f5f5; color: var(--sf-teal); }
+  .chip-arch { background: #fff4e0; color: var(--sf-orange); }
+  .chip-dev { background: #e0f5e8; color: var(--sf-green); }
+  .use-case-card ul { margin-left: 1.2rem; color: var(--muted); font-size: 0.9rem; }
+  .use-case-card li { margin-bottom: 0.35rem; }
+  /* Step flow */
+  .steps { display: flex; flex-direction: column; gap: 1rem; counter-reset: step; }
+  .step {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border);
+  }
+  .step-num {
+    background: var(--sf-blue);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-content h4 { margin-bottom: 0.3rem; color: var(--sf-dark); font-size: 0.95rem; }
+  .step-content p { color: var(--muted); font-size: 0.875rem; }
+  /* Skills table */
+  .skills-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .skills-table th {
+    background: var(--sf-dark);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .skills-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .skills-table tr:last-child td { border-bottom: none; }
+  .skills-table tr:nth-child(even) { background: #f8fafc; }
+  /* Reports section */
+  .reports-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .report-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 1.2rem;
+    box-shadow: var(--card-shadow);
+  }
+  .report-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .report-card h4 { color: var(--sf-dark); font-size: 0.92rem; margin-bottom: 0.3rem; }
+  .report-card p { color: var(--muted); font-size: 0.8rem; }
+  .report-card .agent-tag { font-size: 0.72rem; color: var(--sf-blue); font-weight: 600; margin-top: 0.5rem; }
+  /* Tips */
+  .tip-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .tip {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    box-shadow: var(--card-shadow);
+  }
+  .tip-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .tip h4 { color: var(--sf-dark); font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .tip p { color: var(--muted); font-size: 0.82rem; }
+  /* File tree */
+  .filetree {
+    background: #1e2634;
+    color: #a8d8ff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.855rem;
+    line-height: 1.8;
+  }
+  .filetree .dir { color: #7ec8ff; font-weight: 600; }
+  .filetree .file { color: #b8f0b8; }
+  .filetree .comment { color: #6b8096; }
+  /* Hooks table */
+  .hooks-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .hooks-table th { background: var(--sf-teal); color: #fff; padding: 0.7rem 1rem; text-align: left; }
+  .hooks-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); }
+  .hooks-table tr:last-child td { border-bottom: none; }
+  .hooks-table tr:nth-child(even) { background: #f8fafc; }
+  /* Callout boxes */
+  .callout {
+    border-radius: 8px;
+    padding: 1.1rem 1.4rem;
+    margin: 1.2rem 0;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+  .callout-info { background: #e8f4ff; border-left: 4px solid var(--sf-blue); }
+  .callout-warn { background: #fff8e0; border-left: 4px solid var(--sf-orange); }
+  .callout-danger { background: #fff0f0; border-left: 4px solid var(--sf-red); }
+  .callout-success { background: #e8f5ee; border-left: 4px solid var(--sf-green); }
+  .callout .ci { font-size: 1.3rem; flex-shrink: 0; }
+  .callout p { font-size: 0.875rem; color: var(--muted); }
+  .callout strong { color: var(--text); }
+  /* Footer */
+  footer {
+    background: var(--sf-dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  footer strong { color: #fff; }
+  /* Config tab styles */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 0.75rem 1.4rem;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn:hover { color: var(--sf-blue); }
+  .tab-btn.active { color: var(--sf-blue); border-bottom-color: var(--sf-blue); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.9rem; }
+    nav a { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">⚡ Salesforce <span>Claude</span> Agents</span>
+  <span class="spacer"></span>
+  <a href="#streams">4 Streams</a>
+  <a href="#quickstart">Quick Start</a>
+  <a href="#personas">Personas</a>
+  <a href="#skills">Skills</a>
+  <a href="#reports">Reports</a>
+  <a href="#config">Configuration</a>
+  <a href="#tips">Tips</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Powered by Claude Opus 4.8 · Salesforce API v67.0</div>
+  <h1>Salesforce <span>Multi-Agent</span><br>SDLC System</h1>
+  <p>A production-ready Claude Code setup for Salesforce CoEs, SIs, and Architects — 4 AI agent streams covering the full org lifecycle: analysis, reverse engineering, code review, and new development.</p>
+  <div class="hero-ctas">
+    <a href="#quickstart" class="btn-primary">Get Started</a>
+    <a href="#streams" class="btn-outline">Explore Agents</a>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section>
+  <div class="container">
+    <h2>What Is This?</h2>
+    <p class="section-intro">
+      This system provides 4 specialized AI agent streams, each with sub-agents, skills, hooks, commands, and report templates — ready to use with Claude Code CLI in any Salesforce DX project.
+    </p>
+    <div class="callout callout-info">
+      <span class="ci">ℹ️</span>
+      <p><strong>Claude Code required.</strong> Install with <code class="inline">npm install -g @anthropic-ai/claude-code</code> then run <code class="inline">claude</code> in this project directory. The agents are automatically available.</p>
+    </div>
+
+    <div class="filetree" style="margin-top: 2rem;">
+<span class="dir">sdlc/                          </span><span class="comment"># Salesforce DX Project Root</span>
+├── <span class="file">CLAUDE.md</span>               <span class="comment"># Project context for all agents</span>
+├── <span class="dir">.claude/</span>
+│   ├── <span class="file">settings.json</span>       <span class="comment"># Permissions (auto-approve, no delete)</span>
+│   ├── <span class="dir">agents/</span>             <span class="comment"># 4 Sub-agent definitions</span>
+│   │   ├── <span class="file">org-analysis.md</span>
+│   │   ├── <span class="file">reverse-engineer.md</span>
+│   │   ├── <span class="file">pr-review.md</span>
+│   │   └── <span class="file">new-dev.md</span>
+│   ├── <span class="dir">commands/</span>           <span class="comment"># Slash commands (/org-analysis, etc.)</span>
+│   ├── <span class="dir">skills/</span>             <span class="comment"># Reusable knowledge files</span>
+│   ├── <span class="dir">hooks/</span>              <span class="comment"># Pre/post tool automation</span>
+│   └── <span class="dir">plugins/</span>            <span class="comment"># Plugin extensions</span>
+├── <span class="dir">reports/</span>
+│   ├── <span class="file">org-analysis-report.md</span>
+│   ├── <span class="file">security-report.md</span>
+│   ├── <span class="file">architecture-report.md</span>
+│   ├── <span class="file">requirements-report.md</span>
+│   ├── <span class="file">process-flow-report.md</span>
+│   ├── <span class="file">data-dictionary-report.md</span>
+│   ├── <span class="file">integration-map-report.md</span>
+│   ├── <span class="file">feature-inventory-report.md</span>
+│   ├── <span class="file">technical-debt-report.md</span>
+│   ├── <span class="file">pr-review-report.md</span>
+│   └── <span class="dir">output/</span>             <span class="comment"># Generated reports saved here</span>
+├── <span class="dir">docs/</span>
+│   └── <span class="file">salesforce-claude-agents-guide.html</span>
+└── <span class="dir">force-app/main/default/</span>    <span class="comment"># Salesforce metadata</span>
+    </div>
+  </div>
+</section>
+
+<!-- STREAMS -->
+<section id="streams" style="background:#fff;">
+  <div class="container">
+    <h2>4 Agent Streams</h2>
+    <p class="section-intro">Each stream is a specialized Claude Code sub-agent with domain-specific instructions, tools, and report templates. Invoke via slash command or ask Claude naturally.</p>
+
+    <div class="streams-grid">
+      <!-- Stream 1 -->
+      <div class="stream-card">
+        <div class="stream-card-header s1">
+          <span class="icon">🔒</span>
+          <span>Stream 1 — Org Analysis</span>
+        </div>
+        <div class="stream-card-body">
+          <p>Deep security audit and health analysis of any Salesforce org. Covers permissions, Apex security, test coverage, PMD static analysis, expired users, connected app risks, governor limit hotspots, and technical debt.</p>
+          <div class="tag-list">
+            <span class="tag">Security</span>
+            <span class="tag">Permissions</span>
+            <span class="tag">PMD Analysis</span>
+            <span class="tag">Test Coverage</span>
+            <span class="tag">Expired Users</span>
+            <span class="tag">Connected Apps</span>
+            <span class="tag">Gov Limits</span>
+            <span class="tag">Tech Debt</span>
+          </div>
+          <div><span class="cmd-badge">/org-analysis</span></div>
+        </div>
+      </div>
+
+      <!-- Stream 2 -->
+      <div class="stream-card">
+        <div class="stream-card-header s2">
+          <span class="icon">🔍</span>
+          <span>Stream 2 — Reverse Engineer</span>
+        </div>
+        <div class="stream-card-body">
+          <p>Generates comprehensive documentation artifacts from existing metadata — BRDs, architecture docs, process flows, data dictionaries, integration maps, feature inventories, and technical debt reports.</p>
+          <div class="tag-list">
+            <span class="tag">BRD</span>
+            <span class="tag">Architecture</span>
+            <span class="tag">Process Flow</span>
+            <span class="tag">Data Dictionary</span>
+            <span class="tag">Integration Map</span>
+            <span class="tag">Feature Inventory</span>
+          </div>
+          <div><span class="cmd-badge">/reverse-engineer</span></div>
+        </div>
+      </div>
+
+      <!-- Stream 3 -->
+      <div class="stream-card">
+        <div class="stream-card-header s3">
+          <span class="icon">👁️</span>
+          <span>Stream 3 — PR Review</span>
+        </div>
+        <div class="stream-card-body">
+          <p>Expert code review for all Salesforce file types — Apex, LWC, Aura, metadata XML, Flows, Permission Sets. Checks security, best practices, test coverage, and governor limits. Produces a verdicted review report.</p>
+          <div class="tag-list">
+            <span class="tag">Apex</span>
+            <span class="tag">LWC</span>
+            <span class="tag">Aura</span>
+            <span class="tag">Metadata XML</span>
+            <span class="tag">Flows</span>
+            <span class="tag">Perm Sets</span>
+            <span class="tag">APPROVE/BLOCK</span>
+          </div>
+          <div><span class="cmd-badge">/sf-pr-review</span></div>
+        </div>
+      </div>
+
+      <!-- Stream 4 -->
+      <div class="stream-card">
+        <div class="stream-card-header s4">
+          <span class="icon">🏗️</span>
+          <span>Stream 4 — New Dev</span>
+        </div>
+        <div class="stream-card-body">
+          <p>Full-lifecycle new development: scaffold metadata, write Apex/LWC, generate test classes at 85%+ coverage, validate, and deploy. Follows org conventions — trigger handler pattern, LWC container/presentational split.</p>
+          <div class="tag-list">
+            <span class="tag">Scaffold</span>
+            <span class="tag">Apex Classes</span>
+            <span class="tag">Triggers</span>
+            <span class="tag">LWC</span>
+            <span class="tag">Test Classes</span>
+            <span class="tag">Deploy</span>
+          </div>
+          <div><span class="cmd-badge">/sf-new-dev</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK START -->
+<section id="quickstart">
+  <div class="container">
+    <h2>Quick Start</h2>
+    <p class="section-intro">Get from zero to running your first agent analysis in under 5 minutes.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Install Claude Code</h4>
+          <p>Install the Claude Code CLI globally and authenticate with your Anthropic API key.</p>
+          <pre>npm install -g @anthropic-ai/claude-code
+claude auth login</pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Connect to a Salesforce Org</h4>
+          <p>Authenticate to your target org with Salesforce CLI.</p>
+          <pre>sf org login web --alias my-org
+sf org list   # confirm connection</pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Open Claude Code in the Project</h4>
+          <pre>cd /path/to/sdlc
+claude</pre>
+          <p>Claude will load CLAUDE.md automatically and all 4 agents, skills, and commands become available.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Run Your First Org Analysis</h4>
+          <pre>/org-analysis</pre>
+          <p>The org-analysis agent will scan the org, run SOQL queries, analyze Apex code, and write a full report to <code class="inline">reports/output/org-analysis-YYYYMMDD.md</code>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Reverse Engineer the Org</h4>
+          <pre>/reverse-engineer</pre>
+          <p>Generates a BRD, architecture doc, process flow document, data dictionary, integration map, and feature inventory — all saved to <code class="inline">reports/output/</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-success" style="margin-top: 2rem;">
+      <span class="ci">✅</span>
+      <p><strong>Auto-approve enabled.</strong> The settings.json is pre-configured to auto-approve all operations except destructive deletes. You won't be prompted for permission on every Salesforce CLI command or file read/write.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section id="personas" style="background:#fff;">
+  <div class="container">
+    <h2>Use Cases by Persona</h2>
+    <p class="section-intro">Whether you're a CoE Lead, SI delivery team, Solution Architect, or Developer — each stream solves specific problems you face daily.</p>
+
+    <div class="use-case-grid">
+      <div class="use-case-card coe">
+        <span class="persona-chip chip-coe">🏛️ CoE / Platform Team</span>
+        <h3>Center of Excellence</h3>
+        <ul>
+          <li>Monthly org health checks with automated security reports</li>
+          <li>Enforce coding standards via Stream 3 on every PR</li>
+          <li>Track technical debt trends over time using the debt report</li>
+          <li>Identify permission bloat and stale users quarterly</li>
+          <li>Mandate 85% test coverage gates before any release</li>
+          <li>Maintain living architecture documentation via Stream 2</li>
+          <li>PMD-equivalent static analysis without installing PMD</li>
+        </ul>
+        <pre style="margin-top:1rem; font-size:0.8rem"># Monthly CoE health check
+/org-analysis
+
+# Quarterly architecture refresh
+/reverse-engineer</pre>
+      </div>
+
+      <div class="use-case-card si">
+        <span class="persona-chip chip-si">🤝 SI / Implementation Partner</span>
+        <h3>System Integrator</h3>
+        <ul>
+          <li>Onboard a new client org: Stream 2 generates all discovery docs in hours, not weeks</li>
+          <li>Pre-go-live security gate: Stream 1 catches critical risks before launch</li>
+          <li>Code quality gate: Stream 3 enforces review standards across delivery teams</li>
+          <li>Accelerate development sprints: Stream 4 scaffolds boilerplate instantly</li>
+          <li>Hand-off documentation: complete BRD, architecture, and process flows</li>
+          <li>Legacy org assessments for migration projects</li>
+        </ul>
+        <pre style="margin-top:1rem; font-size:0.8rem"># New client discovery (generates 7+ docs)
+/reverse-engineer
+
+# Pre-launch security gate
+/org-analysis</pre>
+      </div>
+
+      <div class="use-case-card arch">
+        <span class="persona-chip chip-arch">📐 Solution / Technical Architect</span>
+        <h3>Architects</h3>
+        <ul>
+          <li>Understand an unfamiliar org's architecture in minutes via Stream 2</li>
+          <li>Identify integration anti-patterns and callout risks via Stream 1</li>
+          <li>Validate new feature designs against existing patterns via Stream 3</li>
+          <li>Generate ERDs, process flow diagrams, and integration maps automatically</li>
+          <li>Assess scalability for large data volume scenarios</li>
+          <li>Review permission set designs and sharing model configurations</li>
+        </ul>
+        <pre style="margin-top:1rem; font-size:0.8rem"># Generate full architecture doc
+/reverse-engineer architecture
+
+# Review integration risks
+/org-analysis</pre>
+      </div>
+
+      <div class="use-case-card dev">
+        <span class="persona-chip chip-dev">💻 Developer</span>
+        <h3>Salesforce Developers</h3>
+        <ul>
+          <li>Scaffold complete Apex classes, triggers + handlers, and test classes in seconds</li>
+          <li>Generate LWC components with proper wire/event patterns</li>
+          <li>Self-review before pushing: run Stream 3 on your own branch</li>
+          <li>Understand existing code: Stream 2 documents what was built before you</li>
+          <li>Get instant feedback on governor limit risks in your code</li>
+          <li>Auto-validate and deploy with full test run in one command</li>
+        </ul>
+        <pre style="margin-top:1rem; font-size:0.8rem"># Self-review before PR
+/sf-pr-review
+
+# Scaffold new feature
+/sf-new-dev "Create Apex service for account tier calculation"</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL COMMANDS -->
+<section>
+  <div class="container">
+    <h2>All Slash Commands</h2>
+    <p class="section-intro">Type any of these commands inside a Claude Code session in this project.</p>
+
+    <table class="skills-table">
+      <thead>
+        <tr>
+          <th>Command</th>
+          <th>Agent</th>
+          <th>Description</th>
+          <th>Output</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code class="inline">/org-analysis</code></td>
+          <td>org-analysis</td>
+          <td>Full security, quality, and scalability analysis of the connected org</td>
+          <td><code>reports/output/org-analysis-{date}.md</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">/reverse-engineer</code></td>
+          <td>reverse-engineer</td>
+          <td>Generate all documentation artifacts from org metadata</td>
+          <td><code>reports/output/{type}-{date}.md</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">/sf-pr-review</code></td>
+          <td>pr-review</td>
+          <td>Review current branch vs main — all changed Salesforce files</td>
+          <td><code>reports/output/pr-review-{branch}-{date}.md</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">/sf-new-dev [description]</code></td>
+          <td>new-dev</td>
+          <td>Scaffold, implement, test, and deploy a new Salesforce feature</td>
+          <td>Files in <code>force-app/main/default/</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">/sf-deploy [path]</code></td>
+          <td>—</td>
+          <td>Validate then deploy metadata to the org</td>
+          <td>Deploy result</td>
+        </tr>
+        <tr>
+          <td><code class="inline">/sf-test [class]</code></td>
+          <td>—</td>
+          <td>Run Apex tests and report coverage</td>
+          <td>Test result + coverage table</td>
+        </tr>
+        <tr>
+          <td><code class="inline">/sf-retrieve [types]</code></td>
+          <td>—</td>
+          <td>Retrieve metadata from org to local project</td>
+          <td>Updated <code>force-app/</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-info" style="margin-top: 1.5rem;">
+      <span class="ci">💡</span>
+      <p><strong>Natural language also works.</strong> You don't have to use slash commands. Just say: <em>"Analyze this org for security issues"</em> or <em>"Review the Apex code I just changed"</em> — Claude will automatically invoke the right agent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:#fff;">
+  <div class="container">
+    <h2>Built-in Skills</h2>
+    <p class="section-intro">Skill files in <code class="inline">.claude/skills/</code> are loaded as reference knowledge by all agents. They encode Salesforce best practices so the agents don't have to rediscover them each time.</p>
+
+    <table class="skills-table">
+      <thead>
+        <tr>
+          <th>Skill File</th>
+          <th>Used By</th>
+          <th>Content</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code class="inline">apex-best-practices.md</code></td>
+          <td>PR Review, New Dev</td>
+          <td>Security patterns, bulkification, governor limit table, error handling, test isolation standards</td>
+        </tr>
+        <tr>
+          <td><code class="inline">security-analysis.md</code></td>
+          <td>Org Analysis, PR Review</td>
+          <td>OWASP Top 10 for Salesforce, SOQL injection, CRUD/FLS, XSS, org-level security checklist</td>
+        </tr>
+        <tr>
+          <td><code class="inline">soql-optimization.md</code></td>
+          <td>Org Analysis, New Dev</td>
+          <td>Index usage, selective queries, aggregate patterns, N+1 anti-pattern, query plan tips</td>
+        </tr>
+        <tr>
+          <td><code class="inline">lwc-patterns.md</code></td>
+          <td>PR Review, New Dev</td>
+          <td>Container/presentational split, wire service, imperative Apex, event patterns, security, performance</td>
+        </tr>
+        <tr>
+          <td><code class="inline">metadata-patterns.md</code></td>
+          <td>All streams</td>
+          <td>XML templates for objects, fields, permission sets, validation rules, deployment package.xml</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports">
+  <div class="container">
+    <h2>Report Templates</h2>
+    <p class="section-intro">Every agent output follows a structured spec. Reports are saved to <code class="inline">reports/output/</code> as Markdown. All specs are in <code class="inline">reports/</code>.</p>
+
+    <div class="reports-grid">
+      <div class="report-card">
+        <div class="report-icon">🔒</div>
+        <h4>Org Analysis Report</h4>
+        <p>10-section report with health score, severity-graded findings, coverage table, remediation roadmap.</p>
+        <div class="agent-tag">▶ org-analysis agent</div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">🛡️</div>
+        <h4>Security Report</h4>
+        <p>OWASP mapping, permission analysis, Apex security findings, PMD results, connected app risks.</p>
+        <div class="agent-tag">▶ org-analysis agent</div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">🏛️</div>
+        <h4>Architecture Doc</h4>
+        <p>Entity model, Apex class map, automation architecture, integration diagram, security model summary.</p>
+        <div class="agent-tag">▶ reverse-engineer agent</div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">📋</div>
+        <h4>Business Requirements</h4>
+        <p>BRD reverse-engineered from metadata — functional requirements, business rules, user roles.</p>
+        <div class="agent-tag">▶ reverse-engineer agent</div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">🔄</div>
+        <h4>Process Flow Doc</h4>
+        <p>All automated processes as numbered steps with Mermaid flowcharts and dependency maps.</p>
+        <div class="agent-tag">▶ reverse-engineer agent</div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">📖</div>
+        <h4>Data Dictionary</h4>
+        <p>Object-by-object field inventory with types, formulas, roll-up fields, and picklist values.</p>
+        <div class="agent-tag">▶ reverse-engineer agent</div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">🔗</div>
+        <h4>Integration Map</h4>
+        <p>All inbound/outbound integrations, Named Credentials, Connected Apps, Platform Events.</p>
+        <div class="agent-tag">▶ reverse-engineer agent</div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">📦</div>
+        <h4>Feature Inventory</h4>
+        <p>Complete catalog of all customizations by domain — objects, automations, code, analytics.</p>
+        <div class="agent-tag">▶ reverse-engineer agent</div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">🏗️</div>
+        <h4>Technical Debt Report</h4>
+        <p>Categorized debt with effort estimates and a prioritized burn-down backlog.</p>
+        <div class="agent-tag">▶ org-analysis agent</div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">👁️</div>
+        <h4>PR Review Report</h4>
+        <p>Structured code review with Critical/High/Medium findings, test coverage, and verdict.</p>
+        <div class="agent-tag">▶ pr-review agent</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOOKS -->
+<section style="background:#fff;">
+  <div class="container">
+    <h2>Hooks &amp; Automation</h2>
+    <p class="section-intro">Hooks in <code class="inline">.claude/hooks/</code> run automatically on tool events — no manual intervention needed.</p>
+
+    <table class="hooks-table">
+      <thead>
+        <tr>
+          <th>Hook</th>
+          <th>Trigger</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code class="inline">pre-tool-safety.sh</code></td>
+          <td>Before any Bash command</td>
+          <td>Blocks <code>rm -rf</code>, <code>sf org delete</code>, and other destructive patterns</td>
+        </tr>
+        <tr>
+          <td><code class="inline">post-deploy.sh</code></td>
+          <td>After <code>deploy_metadata</code> MCP tool</td>
+          <td>Appends deployment result + timestamp to <code>reports/output/deploy-logs/</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">post-test.sh</code></td>
+          <td>After <code>run_apex_test</code> MCP tool</td>
+          <td>Logs test outcome to <code>reports/output/test-logs/</code></td>
+        </tr>
+        <tr>
+          <td><code class="inline">session-log.sh</code></td>
+          <td>Claude Code session end</td>
+          <td>Archives a session summary file with timestamp</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-warn" style="margin-top: 1.5rem;">
+      <span class="ci">⚠️</span>
+      <p><strong>Delete protection is always on.</strong> The pre-tool-safety hook and settings.json <code>deny</code> rules together block <code>rm -rf</code>, <code>rmdir</code>, and <code>sf org delete</code> even in auto-approve mode. You must explicitly confirm delete operations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIGURATION -->
+<section id="config" style="background:#fff;">
+  <div class="container">
+    <h2>Configuration Reference</h2>
+    <p class="section-intro">Everything you need to understand, customize, and deploy the agent system. Click each tab to see the actual configuration files with explanations.</p>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="showTab('tab-claudemd', this)">CLAUDE.md</button>
+      <button class="tab-btn" onclick="showTab('tab-settings', this)">settings.json</button>
+      <button class="tab-btn" onclick="showTab('tab-skills', this)">Skills</button>
+      <button class="tab-btn" onclick="showTab('tab-agents', this)">Agents</button>
+    </div>
+
+    <!-- Tab 1: CLAUDE.md -->
+    <div id="tab-claudemd" class="tab-panel active">
+      <h3>CLAUDE.md — Project Context File</h3>
+      <p style="color:var(--muted); margin-bottom:1rem;">CLAUDE.md is the first file Claude Code reads in every session. It sets the stage: what project this is, what tools to use, and how agents should behave. Every sub-agent inherits this context automatically.</p>
+      <div class="callout callout-info">
+        <span class="ci">📌</span>
+        <p><strong>Location</strong>: Project root <code class="inline">sdlc/CLAUDE.md</code> — loaded automatically when you run <code class="inline">claude</code> in the project directory.</p>
+      </div>
+      <pre style="margin-top:1rem;"># Salesforce SDLC Multi-Agent System
+
+## Project
+- **SF API Version**: 67.0
+- **Project name**: sdlc
+- **Metadata root**: `force-app/main/default/`
+- **Scratch org config**: `config/project-scratch-def.json`
+- **Manifest**: `manifest/package.xml`
+
+## Salesforce CLI
+Always use `sf` (not `sfdx`) for all commands.
+Default target org is set in `.sf/config.json`.
+
+## Agent Streams
+### Stream 1 — Org Analysis (`/org-analysis`)
+Scans for security vulnerabilities, permission misconfigurations, API usage,
+governor limit risks, technical debt, and improvement opportunities.
+
+### Stream 2 — Reverse Engineering (`/reverse-engineer`)
+Generates business artifacts from existing org metadata: requirements,
+architecture diagrams, process flows, data dictionaries.
+
+### Stream 3 — PR Review (`/sf-pr-review`)
+Reviews pull requests for Apex, LWC, Aura, metadata XML, and Flows.
+
+### Stream 4 — New Dev (`/sf-new-dev`)
+Scaffolds, develops, tests, and deploys new Salesforce features.
+
+## Conventions
+- Never use `System.debug` in production Apex
+- All Apex classes require minimum 85% test coverage
+- Triggers must follow trigger handler pattern
+- SOQL: always use bind variables, never string concatenation</pre>
+      <div class="callout callout-warn" style="margin-top:1rem;">
+        <span class="ci">✏️</span>
+        <p><strong>Customize CLAUDE.md</strong> for your org by updating the API version, project name, and conventions. Every agent reads it — changes here affect all 4 streams.</p>
+      </div>
+    </div>
+
+    <!-- Tab 2: settings.json -->
+    <div id="tab-settings" class="tab-panel">
+      <h3>settings.json — Permissions &amp; Model Config</h3>
+      <p style="color:var(--muted); margin-bottom:1rem;">The settings file controls what Claude Code can do automatically vs. what requires your approval. This config enables auto-approve for all operations except destructive deletes.</p>
+      <div class="callout callout-info">
+        <span class="ci">📌</span>
+        <p><strong>Location</strong>: <code class="inline">.claude/settings.json</code></p>
+      </div>
+      <pre style="margin-top:1rem;">{
+  "autoApprove": true,
+  "model": "claude-opus-4-8",
+  "thinking": {
+    "type": "adaptive"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)",
+      "mcp__salesforce-dx__run_soql_query",
+      "mcp__salesforce-dx__retrieve_metadata",
+      "mcp__salesforce-dx__deploy_metadata",
+      "mcp__salesforce-dx__run_apex_test",
+      "mcp__salesforce-dx__get_username",
+      "mcp__salesforce-dx__list_all_orgs",
+      "mcp__salesforce-dx__open_org",
+      "mcp__salesforce-dx__create_scratch_org",
+      "mcp__salesforce-dx__assign_permission_set",
+      "WebFetch(*)",
+      "WebSearch(*)"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(rm -r*)",
+      "Bash(rmdir*)",
+      "Bash(sf org delete*)",
+      "mcp__salesforce-dx__delete_org"
+    ]
+  },
+  "hooks": {
+    "PreToolCall": [
+      { "command": "bash .claude/hooks/pre-tool-safety.sh" }
+    ],
+    "PostToolCall": [
+      { "matcher": "mcp__salesforce-dx__deploy_metadata",
+        "command": "bash .claude/hooks/post-deploy.sh" },
+      { "matcher": "mcp__salesforce-dx__run_apex_test",
+        "command": "bash .claude/hooks/post-test.sh" }
+    ],
+    "Stop": [
+      { "command": "bash .claude/hooks/session-log.sh" }
+    ]
+  }
+}</pre>
+      <table class="skills-table" style="margin-top:1.5rem;">
+        <thead><tr><th>Key</th><th>Value</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code class="inline">autoApprove</code></td><td><code>true</code></td><td>No permission prompts for allowed operations</td></tr>
+          <tr><td><code class="inline">model</code></td><td><code>claude-opus-4-8</code></td><td>Default model for the main session (agents override per-agent)</td></tr>
+          <tr><td><code class="inline">thinking.type</code></td><td><code>adaptive</code></td><td>Claude uses extended thinking on complex tasks automatically</td></tr>
+          <tr><td><code class="inline">permissions.allow</code></td><td>Array</td><td>Tools that auto-approve without prompting</td></tr>
+          <tr><td><code class="inline">permissions.deny</code></td><td>Array</td><td>Always-blocked operations — even in auto-approve mode</td></tr>
+          <tr><td><code class="inline">hooks</code></td><td>Object</td><td>Shell scripts that run before/after tool calls</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tab 3: Skills -->
+    <div id="tab-skills" class="tab-panel">
+      <h3>Skills — Reusable Knowledge Files</h3>
+      <p style="color:var(--muted); margin-bottom:1rem;">Skills are Markdown files that encode domain knowledge. They live in <code class="inline">.claude/skills/{skill-name}/SKILL.md</code>. Agents reference skill content directly as context — the more specific the skill, the better the agent output.</p>
+      <div class="callout callout-info">
+        <span class="ci">📌</span>
+        <p><strong>Location</strong>: <code class="inline">.claude/skills/</code> — each skill is a directory with a single <code class="inline">SKILL.md</code> file inside.</p>
+      </div>
+      <pre style="margin-top:1rem;">.claude/skills/
+├── apex-best-practices/
+│   └── SKILL.md      # Sharing, bulkification, governor limits, test isolation
+├── security-analysis/
+│   └── SKILL.md      # OWASP Salesforce Top 10, SOQL injection, CRUD/FLS
+├── soql-optimization/
+│   └── SKILL.md      # Index usage, selective queries, N+1 anti-pattern
+├── lwc-patterns/
+│   └── SKILL.md      # Container/presentational, wire, events, security
+└── metadata-patterns/
+    └── SKILL.md      # XML templates, package.xml, deployment conventions</pre>
+      <p style="color:var(--muted); margin-top:1.2rem; margin-bottom:0.8rem;"><strong>Sample skill entry</strong> — this is how live-org lessons are encoded in a skill:</p>
+      <pre>## Lessons Learned from Live Org Analysis (2026-06-24)
+
+### Critical: Always Declare Sharing on @AuraEnabled Controllers
+Real org finding: `CreateContractController` and `UpdateContractController`
+both omitted the sharing keyword.
+Result: Runs in system context — all record queries bypass the sharing model.
+**Rule**: Every Apex class with `@AuraEnabled` methods MUST declare `with sharing`.
+
+### Critical: Named Credential Endpoints Must Be Configured Before Deploy
+Real org finding: 4 Named Credentials with null endpoints deployed to org.
+Result: DFOApexMockService, DeliveryTrackingService, LogisticsSystemAdapter
+ALL broken at runtime.
+**Rule**: Validate NC endpoints in Setup before deploying callers.</pre>
+      <div class="callout callout-success" style="margin-top:1rem;">
+        <span class="ci">💡</span>
+        <p><strong>Skills learn from your org.</strong> After running analysis, the agents update SKILL.md files with lessons specific to your codebase — so every future session starts smarter.</p>
+      </div>
+    </div>
+
+    <!-- Tab 4: Agents -->
+    <div id="tab-agents" class="tab-panel">
+      <h3>Agents — Sub-Agent Definitions</h3>
+      <p style="color:var(--muted); margin-bottom:1rem;">Each agent is a Markdown file in <code class="inline">.claude/agents/</code> with a YAML frontmatter header defining its model, tools, and name — followed by detailed instructions in the body. Claude Code launches these as specialized sub-agents.</p>
+      <div class="callout callout-info">
+        <span class="ci">📌</span>
+        <p><strong>Location</strong>: <code class="inline">.claude/agents/{agent-name}.md</code></p>
+      </div>
+      <p style="color:var(--muted); margin:1rem 0 0.5rem;"><strong>Agent file structure:</strong></p>
+      <pre>---
+name: org-analysis
+description: &gt;
+  Salesforce org analysis agent. Use for security audits, health checks,
+  permission reviews, and technical debt analysis. Triggers when user asks
+  about org health, security issues, or org improvements.
+model: claude-opus-4-8        # Opus for deep analysis
+thinking:
+  type: adaptive              # Extended thinking for complex reasoning
+tools:
+  - Bash
+  - Read
+  - Write
+  - mcp__salesforce-dx__run_soql_query
+  - mcp__salesforce-dx__retrieve_metadata
+  - mcp__salesforce-dx__run_apex_test
+  - mcp__salesforce-dx__get_username
+  - mcp__salesforce-dx__list_all_orgs
+---
+
+You are an expert Salesforce org analysis agent. Your mission is to perform
+deep, comprehensive analysis across security, scalability, quality, and
+technical debt dimensions.
+
+## Phase 1 — Org Connection
+## Phase 2 — Security Analysis
+## Phase 3 — Apex Test Coverage
+## Phase 4 — Metadata Version and Technical Debt
+## Phase 5 — Scalability Analysis
+## Phase 6 — Report Generation</pre>
+      <table class="skills-table" style="margin-top:1.5rem;">
+        <thead><tr><th>Agent</th><th>Model</th><th>Why This Model</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code class="inline">org-analysis</code></td>
+            <td>claude-opus-4-8 + adaptive thinking</td>
+            <td>Deep multi-phase analysis across security, code, coverage, and architecture — benefits from extended reasoning</td>
+          </tr>
+          <tr>
+            <td><code class="inline">reverse-engineer</code></td>
+            <td>claude-opus-4-8 + adaptive thinking</td>
+            <td>Synthesizing sparse metadata into coherent business documents requires maximum capability</td>
+          </tr>
+          <tr>
+            <td><code class="inline">pr-review</code></td>
+            <td>claude-sonnet-4-6</td>
+            <td>Pattern matching on code files — fast, high-volume, doesn't need deep reasoning. Sonnet is 3× faster and cheaper for this use case</td>
+          </tr>
+          <tr>
+            <td><code class="inline">new-dev</code></td>
+            <td>claude-sonnet-4-6</td>
+            <td>Code generation follows known templates and patterns — Sonnet handles this with high quality and low latency</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout callout-info" style="margin-top:1.5rem;">
+        <span class="ci">🔧</span>
+        <p><strong>To add a new agent</strong>: create <code class="inline">.claude/agents/my-agent.md</code> with the YAML frontmatter above and your instructions in the body. It becomes available immediately as <code class="inline">/my-agent</code> in your next Claude Code session.</p>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</section>
+
+<script>
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="container">
+    <h2>Usage Tips &amp; Best Practices</h2>
+    <p class="section-intro">Tips for CoEs, SIs, and architects to get the most out of the system.</p>
+
+    <div class="tip-list">
+      <div class="tip">
+        <span class="tip-icon">🎯</span>
+        <div>
+          <h4>Scope your org-analysis</h4>
+          <p>Pass a focus area: <code class="inline">/org-analysis security</code> or <code class="inline">/org-analysis coverage</code> to run faster targeted scans instead of the full suite.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">📅</span>
+        <div>
+          <h4>Schedule monthly audits</h4>
+          <p>CoEs should run <code class="inline">/org-analysis</code> monthly. All reports auto-date-stamp, so you build a historical record in <code>reports/output/</code>.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🔀</span>
+        <div>
+          <h4>Use PR review as a gate</h4>
+          <p>Add <code class="inline">/sf-pr-review</code> to your branch workflow before requesting human review. Fixes Critical/High issues first to reduce back-and-forth.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🆕</span>
+        <div>
+          <h4>Give new-dev concrete requirements</h4>
+          <p>The more specific, the better: <em>"Create an Apex trigger handler for Account that caps opportunity count at 50 and sends a Chatter post when reached."</em></p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">📄</span>
+        <div>
+          <h4>Client onboarding with Stream 2</h4>
+          <p>SIs: run <code class="inline">/reverse-engineer</code> on day 1 of an engagement. You'll have a complete architecture doc and BRD ready for stakeholder review in under an hour.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🏷️</span>
+        <div>
+          <h4>Retrieve before analyzing</h4>
+          <p>Always run <code class="inline">/sf-retrieve</code> first to pull the latest metadata from the org before running analysis or reverse engineering.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🔍</span>
+        <div>
+          <h4>PMD without PMD</h4>
+          <p>The org-analysis agent replicates core PMD Apex rules (SOQL in loops, DML in loops, CRUD violations, empty catch blocks) using grep patterns — no PMD install needed.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🌿</span>
+        <div>
+          <h4>Review before you merge</h4>
+          <p>Run <code class="inline">/sf-pr-review</code> on feature branches before merging to main. The agent checks out your diff, reviews every changed file, and runs tests automatically.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🗂️</span>
+        <div>
+          <h4>Keep reports in version control</h4>
+          <p>Commit <code>reports/output/</code> to git. Historical org analysis reports let you track security posture and technical debt reduction over time.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">⚡</span>
+        <div>
+          <h4>MCP Salesforce tools are built in</h4>
+          <p>The agents use <code class="inline">mcp__salesforce-dx__*</code> tools to run SOQL, deploy metadata, run tests, and manage orgs — all without leaving Claude Code.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCE -->
+<section style="background:#fff;">
+  <div class="container">
+    <h2>Quick Reference Card</h2>
+    <p class="section-intro">Print or bookmark this as your daily reference.</p>
+    <pre style="font-size:0.82rem; line-height:2;">
+AGENT COMMANDS
+══════════════════════════════════════════════════════════════════
+  /org-analysis              → Full org security + health audit
+  /reverse-engineer          → Generate all org documentation
+  /sf-pr-review              → Review current branch vs main
+  /sf-new-dev [description]  → Build new Salesforce feature
+  /sf-deploy [path]          → Validate + deploy metadata
+  /sf-test [class]           → Run Apex tests + coverage report
+  /sf-retrieve [types]       → Pull metadata from org
+
+REPORTS GENERATED (saved to reports/output/)
+══════════════════════════════════════════════════════════════════
+  org-analysis-{date}.md     → Security, quality, scalability
+  security-{date}.md         → Deep security assessment
+  architecture-{date}.md     → ERD, class map, integrations
+  requirements-{date}.md     → Reverse-engineered BRD
+  process-flow-{date}.md     → All automated processes
+  data-dictionary-{date}.md  → Field-level data dictionary
+  integration-map-{date}.md  → All integrations documented
+  feature-inventory-{date}.md→ Complete feature catalog
+  technical-debt-{date}.md   → Debt backlog + burn-down plan
+  pr-review-{branch}-{date}.md → Verdicted code review
+
+KEY SETTINGS (.claude/settings.json)
+══════════════════════════════════════════════════════════════════
+  Auto-approve: ON           → No prompts for read/write/bash
+  Model: claude-opus-4-8     → Most capable for complex analysis
+  Delete blocked: rm -rf, sf org delete, rmdir
+
+PERMISSIONS
+══════════════════════════════════════════════════════════════════
+  Allowed: Bash(*), Read(*), Write(*), Edit(*), mcp__salesforce-dx__*
+  Denied:  rm -rf*, rmdir*, sf org delete*, mcp delete_org
+    </pre>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Salesforce Claude Code Multi-Agent System</strong></p>
+  <p style="margin-top:0.5rem;">Built for Salesforce CoEs, SIs, and Architects · Powered by <strong>Claude Opus 4.8</strong> · SF API v67.0</p>
+  <p style="margin-top:0.5rem;">4 agent streams · 5 skills · 10 report templates · 4 hooks · 7 slash commands</p>
+  <p style="margin-top:1rem; font-size:0.78rem;">All reports saved to <code>reports/output/</code> · Settings in <code>.claude/settings.json</code> · CLAUDE.md is the project context file</p>
+  <p style="margin-top:1.5rem; padding-top:1.2rem; border-top:1px solid rgba(255,255,255,0.15); font-size:0.82rem;">
+    Prepared by
+    <a href="https://www.linkedin.com/in/pusulurisrinivasa/" target="_blank" rel="noopener"
+       style="color:#7ec8ff; text-decoration:none; font-weight:600;">
+      Srinivasa Pusuluri
+    </a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/pusulurisrinivasa/" target="_blank" rel="noopener"
+       style="color:#7ec8ff; text-decoration:none; font-size:0.78rem;">
+      linkedin.com/in/pusulurisrinivasa
+    </a>
+  </p>
+</footer>
+
+</body>
+</html>
