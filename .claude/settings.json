@@ -1,0 +1,72 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)",
+      "mcp__salesforce-dx__*",
+      "WebFetch(*)",
+      "WebSearch(*)"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(rm -r*)",
+      "Bash(rmdir*)",
+      "Bash(* --force-delete*)",
+      "Bash(sf org delete*)",
+      "Bash(sfdx force:org:delete*)",
+      "mcp__salesforce-dx__delete_org"
+    ]
+  },
+  "autoApprove": true,
+  "model": "claude-opus-4-8",
+  "thinking": { "type": "adaptive" },
+  "env": {
+    "SFDX_API_VERSION": "67.0",
+    "SF_AUTOUPDATE_DISABLE": "false"
+  },
+  "hooks": {
+    "PreToolCall": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/srinip/claude-arch-sdlc/sdlc/.claude/hooks/pre-tool-safety.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolCall": [
+      {
+        "matcher": "mcp__salesforce-dx__deploy_metadata",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/srinip/claude-arch-sdlc/sdlc/.claude/hooks/post-deploy.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__salesforce-dx__run_apex_test",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/srinip/claude-arch-sdlc/sdlc/.claude/hooks/post-test.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/srinip/claude-arch-sdlc/sdlc/.claude/hooks/session-log.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
