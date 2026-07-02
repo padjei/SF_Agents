@@ -46,13 +46,31 @@ Invoke: `/sf-new-dev` or spawn agent `new-dev`
 
 ## Skills
 
-| Skill | Purpose |
-|-------|---------|
-| `.claude/skills/apex-best-practices.md` | Apex coding standards and patterns |
-| `.claude/skills/security-analysis.md` | Salesforce security checklist |
-| `.claude/skills/metadata-patterns.md` | Metadata XML conventions |
-| `.claude/skills/soql-optimization.md` | SOQL query optimization rules |
-| `.claude/skills/lwc-patterns.md` | Lightning Web Component patterns |
+Every subdirectory under `.claude/skills/` that contains a `SKILL.md` is
+**auto-discovered and invocable at runtime** — Claude Code loads them from the
+folder, not from this list. There are **92** skills installed; pick the most
+specific one whose description matches the task. This section is a domain map,
+not the source of truth (the folder is).
+
+| Domain | Count | Prefix / examples |
+|--------|-------|-------------------|
+| Platform (metadata, Apex, objects, fields, SOQL, tracing) | 26 | `platform-*` (e.g. `platform-apex-generate`, `platform-soql-query`, `platform-metadata-deploy`) |
+| Experience Cloud & LWC / UI bundles | 13 | `experience-*` (e.g. `experience-lwc-generate`, `experience-ui-bundle-*`) |
+| DX / DevOps (Code Analyzer, org mgmt, test pipelines) | 10 | `dx-*` (e.g. `dx-code-analyzer-run`, `dx-org-manage`) |
+| Data Cloud (Data 360) | 9 | `data360-*` (e.g. `data360-query`, `data360-segment`) |
+| OmniStudio | 8 | `omnistudio-*` (e.g. `omnistudio-flexcard-generate`) |
+| Agentforce | 5 | `agentforce-*` (e.g. `agentforce-generate`, `agentforce-test`) |
+| Integration & eventing | 4 | `integration-*` |
+| Mobile | 3 | `mobile-*` |
+| Design systems (SLDS) | 3 | `design-systems-*` |
+| Commerce (B2B) | 3 | `commerce-*` |
+| Diagrams | 2 | `external-diagram-*` |
+| Core coding standards | 5 | `apex-best-practices`, `security-analysis`, `metadata-patterns`, `soql-optimization`, `lwc-patterns` |
+| Automation | 1 | `automation-flow-generate` |
+
+> Note: each skill lives at `.claude/skills/<name>/SKILL.md` (a directory), **not**
+> a flat `.claude/skills/<name>.md` file. Invoke by name (e.g. the `apex-best-practices`
+> skill), not by file path.
 
 ## Report Templates
 
