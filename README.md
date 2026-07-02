@@ -85,7 +85,7 @@ sdlc/
 ```bash
 # 1. Clone this repo
 git clone https://github.com/padjei/SF_Agents.git
-cd salesforce_claude_agents/sdlc
+cd SF_Agents/sdlc
 
 # 2. Connect your Salesforce org
 sf org login web --alias my-org
