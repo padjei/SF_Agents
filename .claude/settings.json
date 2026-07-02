@@ -27,24 +27,26 @@
     "SF_AUTOUPDATE_DISABLE": "false"
   },
   "hooks": {
-    "PreToolCall": [
+    "PreToolUse": [
       {
         "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "bash /Users/srinip/claude-arch-sdlc/sdlc/.claude/hooks/pre-tool-safety.sh"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-tool-safety.mjs"]
           }
         ]
       }
     ],
-    "PostToolCall": [
+    "PostToolUse": [
       {
         "matcher": "mcp__salesforce-dx__deploy_metadata",
         "hooks": [
           {
             "type": "command",
-            "command": "bash /Users/srinip/claude-arch-sdlc/sdlc/.claude/hooks/post-deploy.sh"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/post-deploy.mjs"]
           }
         ]
       },
@@ -53,7 +55,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash /Users/srinip/claude-arch-sdlc/sdlc/.claude/hooks/post-test.sh"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/post-test.mjs"]
           }
         ]
       }
@@ -63,7 +66,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash /Users/srinip/claude-arch-sdlc/sdlc/.claude/hooks/session-log.sh"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/session-log.mjs"]
           }
         ]
       }
