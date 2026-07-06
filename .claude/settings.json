@@ -23,7 +23,7 @@
   "model": "claude-opus-4-8",
   "thinking": { "type": "adaptive" },
   "env": {
-    "SFDX_API_VERSION": "67.0",
+    "SF_ORG_API_VERSION": "67.0",
     "SF_AUTOUPDATE_DISABLE": "false"
   },
   "hooks": {
