@@ -13,6 +13,13 @@
                 <elementReference>Get_Product.Product_Category__c</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Product_Code__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Product.ProductCode</elementReference>
+            </value>
+        </assignmentItems>
     </assignments>
     <description>Copies Product_Category__c from the Product onto the Opportunity Product. A stored value is required because roll-up summary filters reject cross-object formulas as non-deterministic, and the ACA/Medicare exclusivity roll-ups on Opportunity filter on this field.</description>
     <environments>Default</environments>
@@ -40,6 +47,7 @@
         <object>Product2</object>
         <queriedFields>Id</queriedFields>
         <queriedFields>Product_Category__c</queriedFields>
+        <queriedFields>ProductCode</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
@@ -61,4 +69,5 @@
         <triggerType>RecordBeforeSave</triggerType>
     </start>
     <status>Active</status>
+    <triggerOrder>10</triggerOrder>
 </Flow>
