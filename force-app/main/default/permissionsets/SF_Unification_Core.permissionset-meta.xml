@@ -153,4 +153,9 @@
         <field>OpportunityLineItem.Product_Category__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Product2.Product_Category__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
 </PermissionSet>

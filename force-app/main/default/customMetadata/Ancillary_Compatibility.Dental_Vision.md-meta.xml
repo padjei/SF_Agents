@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <label>Dental + Vision</label>
+    <protected>false</protected>
+    <values>
+        <field>Product_Code_A__c</field>
+        <value xsi:type="xsd:string">DENTAL</value>
+    </values>
+    <values>
+        <field>Product_Code_B__c</field>
+        <value xsi:type="xsd:string">VISION</value>
+    </values>
+</CustomMetadata>

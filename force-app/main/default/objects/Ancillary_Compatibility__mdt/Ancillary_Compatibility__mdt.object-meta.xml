@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Which ancillary products may be pursued together on one Opportunity. Held as configuration rather than hardcoded logic because the compatible set is expected to extend over time - adding a pair should not require a code change or deployment of logic.</description>
+    <label>Ancillary Compatibility</label>
+    <pluralLabel>Ancillary Compatibilities</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>
