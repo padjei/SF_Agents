@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application__c</fullName>
+    <description>Each Enrollment originates from one Application. Lookup (not master-detail) so Enrollment keeps Account as its master.</description>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Application</label>
+    <referenceTo>Application__c</referenceTo>
+    <relationshipLabel>Enrollments</relationshipLabel>
+    <relationshipName>Enrollments</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

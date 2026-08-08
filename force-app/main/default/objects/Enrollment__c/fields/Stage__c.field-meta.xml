@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage__c</fullName>
+    <label>Stage</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Draft</fullName>
+                <default>false</default>
+                <label>Draft</label>
+            </value>
+            <value>
+                <fullName>Not Eligible</fullName>
+                <default>false</default>
+                <label>Not Eligible</label>
+            </value>
+            <value>
+                <fullName>Enrolled</fullName>
+                <default>false</default>
+                <label>Enrolled</label>
+            </value>
+            <value>
+                <fullName>Term</fullName>
+                <default>false</default>
+                <label>Term</label>
+            </value>
+            <value>
+                <fullName>Data Entry</fullName>
+                <default>false</default>
+                <label>Data Entry</label>
+            </value>
+            <value>
+                <fullName>Report Life Change</fullName>
+                <default>false</default>
+                <label>Report Life Change</label>
+            </value>
+            <value>
+                <fullName>Pending Docs</fullName>
+                <default>false</default>
+                <label>Pending Docs</label>
+            </value>
+            <value>
+                <fullName>MP Auto</fullName>
+                <default>false</default>
+                <label>MP Auto</label>
+            </value>
+            <value>
+                <fullName>Data Mismatch</fullName>
+                <default>false</default>
+                <label>Data Mismatch</label>
+            </value>
+            <value>
+                <fullName>EF w Issues</fullName>
+                <default>false</default>
+                <label>EF w Issues</label>
+            </value>
+            <value>
+                <fullName>Needs Medicaid Application</fullName>
+                <default>false</default>
+                <label>Needs Medicaid Application</label>
+            </value>
+            <value>
+                <fullName>Waiting on Medicaid Status Update</fullName>
+                <default>false</default>
+                <label>Waiting on Medicaid Status Update</label>
+            </value>
+            <value>
+                <fullName>Intake Started</fullName>
+                <default>false</default>
+                <label>Intake Started</label>
+            </value>
+            <value>
+                <fullName>HS Application Submitted</fullName>
+                <default>false</default>
+                <label>HS Application Submitted</label>
+            </value>
+            <value>
+                <fullName>Intake Process Failed</fullName>
+                <default>false</default>
+                <label>Intake Process Failed</label>
+            </value>
+            <value>
+                <fullName>Denied</fullName>
+                <default>false</default>
+                <label>Denied</label>
+            </value>
+            <value>
+                <fullName>Not Effectuated</fullName>
+                <default>false</default>
+                <label>Not Effectuated</label>
+            </value>
+            <value>
+                <fullName>Withdrawn</fullName>
+                <default>false</default>
+                <label>Withdrawn</label>
+            </value>
+            <value>
+                <fullName>Autorenewal</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Autorenewal</label>
+            </value>
+            <value>
+                <fullName>Need Attestation - HH 2021 Autorenew</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Need Attestation - HH 2021 Autorenew</label>
+            </value>
+            <value>
+                <fullName>Renewal</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Renewal</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
