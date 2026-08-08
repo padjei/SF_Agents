@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Close_With_Pending_Participants</fullName>
+    <active>true</active>
+    <description>One participant's denial or withdrawal must not close the Application while others remain active.</description>
+    <errorConditionFormula>AND(
+  OR(
+    ISPICKVAL(Application_Status__c, "Denied"),
+    ISPICKVAL(Application_Status__c, "Withdrawn"),
+    ISPICKVAL(Application_Status__c, "Cancelled")
+  ),
+  Pending_Participant_Count__c &gt; 0
+)</errorConditionFormula>
+    <errorMessage>This Application still has participants awaiting an outcome and cannot be closed. Resolve every participant first, or use Partially Approved.</errorMessage>
+</ValidationRule>

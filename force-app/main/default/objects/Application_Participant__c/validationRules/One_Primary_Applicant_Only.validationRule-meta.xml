@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>One_Primary_Applicant_Only</fullName>
+    <active>true</active>
+    <description>Exactly one primary applicant per Application. The roll-up excludes the record being saved, so a non-zero count means another primary already exists. ISNEW/ISCHANGED stops the rule firing when an existing primary is edited for other reasons.</description>
+    <errorConditionFormula>AND(
+  Is_Primary_Applicant__c,
+  OR(ISNEW(), ISCHANGED(Is_Primary_Applicant__c)),
+  Application__r.Primary_Participant_Count__c &gt; 0
+)</errorConditionFormula>
+    <errorMessage>This Application already has a primary applicant. Clear the existing one before designating another.</errorMessage>
+</ValidationRule>

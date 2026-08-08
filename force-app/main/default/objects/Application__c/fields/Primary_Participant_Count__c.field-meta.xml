@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Primary_Participant_Count__c</fullName>
+    <description>Enforces exactly one primary applicant per Application.</description>
+    <label>Primary Participant Count</label>
+    <summaryFilterItems>
+        <field>Application_Participant__c.Is_Primary_Applicant__c</field>
+        <operation>equals</operation>
+        <value>true</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Application_Participant__c.Application__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <type>Summary</type>
+</CustomField>
