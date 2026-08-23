@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_Sub_Stage__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>The specific step within the current Stage. Available values depend on the Stage.</inlineHelpText>
+    <label>Sub-Stage</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>StageName</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Contacted</fullName>
+                <default>false</default>
+                <label>Contacted</label>
+            </value>
+            <value>
+                <fullName>Product Assessment</fullName>
+                <default>false</default>
+                <label>Product Assessment</label>
+            </value>
+            <value>
+                <fullName>Eligibility Determination</fullName>
+                <default>false</default>
+                <label>Eligibility Determination</label>
+            </value>
+            <value>
+                <fullName>Quote Presented</fullName>
+                <default>false</default>
+                <label>Quote Presented</label>
+            </value>
+            <value>
+                <fullName>Decision Pending</fullName>
+                <default>false</default>
+                <label>Decision Pending</label>
+            </value>
+            <value>
+                <fullName>Packet Sent</fullName>
+                <default>false</default>
+                <label>Packet Sent</label>
+            </value>
+            <value>
+                <fullName>In Progress</fullName>
+                <default>false</default>
+                <label>In Progress</label>
+            </value>
+            <value>
+                <fullName>Additional Information Needed</fullName>
+                <default>false</default>
+                <label>Additional Information Needed</label>
+            </value>
+            <value>
+                <fullName>Application Denied</fullName>
+                <default>false</default>
+                <label>Application Denied</label>
+            </value>
+            <value>
+                <fullName>Submitted</fullName>
+                <default>false</default>
+                <label>Submitted</label>
+            </value>
+            <value>
+                <fullName>Awaiting Carrier Review</fullName>
+                <default>false</default>
+                <label>Awaiting Carrier Review</label>
+            </value>
+            <value>
+                <fullName>Enrolled</fullName>
+                <default>false</default>
+                <label>Enrolled</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Discovery</controllingFieldValue>
+            <valueName>Contacted</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Discovery</controllingFieldValue>
+            <valueName>Product Assessment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Discovery</controllingFieldValue>
+            <valueName>Eligibility Determination</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Quoted</controllingFieldValue>
+            <valueName>Quote Presented</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Quoted</controllingFieldValue>
+            <valueName>Decision Pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Quoted</controllingFieldValue>
+            <valueName>Packet Sent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application</controllingFieldValue>
+            <valueName>In Progress</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application</controllingFieldValue>
+            <valueName>Additional Information Needed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application</controllingFieldValue>
+            <valueName>Application Denied</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Application</controllingFieldValue>
+            <valueName>Submitted</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pending Carrier</controllingFieldValue>
+            <valueName>Awaiting Carrier Review</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Won</controllingFieldValue>
+            <valueName>Enrolled</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

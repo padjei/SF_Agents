@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Anchor_Line_Belongs_To_Application</fullName>
+    <active>true</active>
+    <description>The anchor product must belong to the Application it anchors. Only fires when the line is linked to a different Application, so an Application whose lines are not linked yet is not blocked.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Opportunity_Product__c)),
+  NOT(ISBLANK(Opportunity_Product__r.Application__c)),
+  Opportunity_Product__r.Application__c &lt;&gt; Id
+)</errorConditionFormula>
+    <errorDisplayField>Opportunity_Product__c</errorDisplayField>
+    <errorMessage>This Opportunity Product is linked to a different Application. The anchor product must belong to the Application it anchors.</errorMessage>
+</ValidationRule>

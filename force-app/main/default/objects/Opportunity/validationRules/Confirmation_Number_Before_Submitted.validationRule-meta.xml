@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Confirmation_Number_Before_Submitted</fullName>
+    <active>true</active>
+    <description>Section 8: a Confirmation Number is required before the Sub-Stage reaches Submitted. Accepts it on the related Application, which is authoritative, or on the Opportunity itself so legacy records that carry it there are not blocked.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(Opportunity_Sub_Stage__c)),
+  ISPICKVAL(Opportunity_Sub_Stage__c, "Submitted"),
+  ISBLANK(Confirmation_Number__c),
+  ISBLANK(Application__r.Confirmation_Number__c)
+)</errorConditionFormula>
+    <errorMessage>Enter the Confirmation Number before setting the Sub-Stage to Submitted.</errorMessage>
+</ValidationRule>

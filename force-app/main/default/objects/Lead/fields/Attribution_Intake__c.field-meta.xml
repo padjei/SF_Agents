@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Attribution_Intake__c</fullName>
+    <label>Attribution Intake</label>
+    <type>Lookup</type>
+    <referenceTo>Intake__c</referenceTo>
+    <relationshipLabel>Leads (Attribution Intake)</relationshipLabel>
+    <relationshipName>Leads_Attribution_Intake</relationshipName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <description>Intake used for marketing attribution per approved policy. Not overwritten by later Intakes.</description>
+</CustomField>

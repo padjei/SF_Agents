@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submission_Requires_Source_Agent</fullName>
+    <active>true</active>
+    <description>A submitted application must say where it was filed and who filed it, or it cannot be reported on by source or agent.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Submitted_Date_Time__c)),
+  OR(
+    ISPICKVAL(Submission_Source__c, &quot;&quot;),
+    ISBLANK(Submitting_Agent__c)
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Submitting_Agent__c</errorDisplayField>
+    <errorMessage>A submitted Application needs both a Submission Source and a Submitting Agent.</errorMessage>
+</ValidationRule>

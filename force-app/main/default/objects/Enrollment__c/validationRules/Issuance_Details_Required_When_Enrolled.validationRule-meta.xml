@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issuance_Details_Required_When_Enrolled</fullName>
+    <active>true</active>
+    <description>Issued coverage must say who issued it, for what and from when - these decide whether two Enrollments are the same coverage. Policy identifier is required at effectuation instead, since a marketplace can confirm enrolment before a policy number exists.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Application__c)),
+  ISPICKVAL(Stage__c, "Enrolled"),
+  OR(
+    ISBLANK(Carrier__c),
+    ISBLANK(Product__c),
+    ISBLANK(Enroll_Effective_Date__c)
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Carrier__c</errorDisplayField>
+    <errorMessage>An Enrolled Enrollment needs Carrier, Product and Enroll Effective Date. These identify the issued coverage and determine whether it is distinct from another Enrollment.</errorMessage>
+</ValidationRule>

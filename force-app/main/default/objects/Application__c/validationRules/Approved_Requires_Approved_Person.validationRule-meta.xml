@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_Requires_Approved_Person</fullName>
+    <active>true</active>
+    <description>Approved must mean somebody was approved - this stops an Application being marked Approved merely because it was submitted. Fires only as the outcome is set, so later participant changes re-derive rather than being blocked.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(Application_Outcome__c)),
+  AND(
+    ISPICKVAL(Application_Outcome__c, "Approved"),
+    Approved_Participant_Count__c = 0
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Application_Outcome__c</errorDisplayField>
+    <errorMessage>An Approved Application must have at least one approved participant. Record the participant outcomes first.</errorMessage>
+</ValidationRule>

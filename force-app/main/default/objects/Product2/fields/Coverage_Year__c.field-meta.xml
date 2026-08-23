@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Coverage_Year__c</fullName>
+    <description>The coverage year this plan is offered for. Text(4) to match Opportunity.Coverage_Year__c so the two can be compared directly in validation and reporting. Blank means the plan is not year-specific and is available in any coverage year.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Four-digit coverage year this plan is sold for, e.g. 2026. Leave blank if the plan is not tied to a specific year.</inlineHelpText>
+    <label>Coverage Year</label>
+    <length>4</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

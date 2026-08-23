@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Effectuation_Requires_Policy_Details</fullName>
+    <active>true</active>
+    <description>By the time a first premium has been paid the carrier has issued a policy number and a premium amount. Requiring them at effectuation rather than at enrolment matches the real sequence and keeps the premium and policy data authoritative on Enrollment.</description>
+    <errorConditionFormula>AND(
+  Effectuated__c,
+  OR(
+    ISBLANK(Policy_Identifier__c),
+    ISBLANK(Monthly_Premium__c)
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Policy_Identifier__c</errorDisplayField>
+    <errorMessage>Effectuated coverage needs a Policy Identifier and a Monthly Premium. Record the carrier's policy number and premium before marking this effectuated.</errorMessage>
+</ValidationRule>

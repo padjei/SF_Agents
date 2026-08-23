@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Type__c</fullName>
+    <label>Lead Type</label>
+    <required>true</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Harris Health</fullName>
+                <default>false</default>
+                <label>Harris Health</label>
+            </value>
+            <value>
+                <fullName>KelseyCare Advantage</fullName>
+                <default>false</default>
+                <label>KelseyCare Advantage</label>
+            </value>
+            <value>
+                <fullName>Keystone Advisors</fullName>
+                <default>false</default>
+                <label>Keystone Advisors</label>
+            </value>
+            <value>
+                <fullName>In Person</fullName>
+                <default>false</default>
+                <label>In Person</label>
+            </value>
+            <value>
+                <fullName>Data Lot</fullName>
+                <default>false</default>
+                <label>Data Lot</label>
+            </value>
+            <value>
+                <fullName>Facebook Ad</fullName>
+                <default>false</default>
+                <label>Facebook Ad</label>
+            </value>
+            <value>
+                <fullName>Self Generated</fullName>
+                <default>false</default>
+                <label>Self Generated</label>
+            </value>
+            <value>
+                <fullName>Social Media</fullName>
+                <default>false</default>
+                <label>Social Media</label>
+            </value>
+            <value>
+                <fullName>Client Referral</fullName>
+                <default>false</default>
+                <label>Client Referral</label>
+            </value>
+            <value>
+                <fullName>Lead Marketplace</fullName>
+                <default>false</default>
+                <label>Lead Marketplace</label>
+            </value>
+            <value>
+                <fullName>Kelsey Seybold for Seniors</fullName>
+                <default>false</default>
+                <label>Kelsey Seybold for Seniors</label>
+            </value>
+            <value>
+                <fullName>Sales River ACA</fullName>
+                <default>false</default>
+                <label>Sales River ACA</label>
+            </value>
+            <value>
+                <fullName>Medicare &amp; More</fullName>
+                <default>false</default>
+                <label>Medicare &amp; More</label>
+            </value>
+            <value>
+                <fullName>KSS - Voicemail</fullName>
+                <default>false</default>
+                <label>KSS - Voicemail</label>
+            </value>
+            <value>
+                <fullName>Data Lot ACA</fullName>
+                <default>false</default>
+                <label>Data Lot ACA</label>
+            </value>
+            <value>
+                <fullName>Happy Quote</fullName>
+                <default>false</default>
+                <label>Happy Quote</label>
+            </value>
+            <value>
+                <fullName>Happy Quote MA</fullName>
+                <default>false</default>
+                <label>Happy Quote MA</label>
+            </value>
+            <value>
+                <fullName>HealthPlanOne</fullName>
+                <default>false</default>
+                <label>HealthPlanOne</label>
+            </value>
+            <value>
+                <fullName>Healthcare.com</fullName>
+                <default>false</default>
+                <label>Healthcare.com</label>
+            </value>
+            <value>
+                <fullName>CHC Star Plus</fullName>
+                <default>false</default>
+                <label>CHC Star Plus</label>
+            </value>
+            <value>
+                <fullName>CHC Field Event</fullName>
+                <default>false</default>
+                <label>CHC Field Event</label>
+            </value>
+            <value>
+                <fullName>Innovacare</fullName>
+                <default>false</default>
+                <label>Innovacare</label>
+            </value>
+            <value>
+                <fullName>USI/Carenet</fullName>
+                <default>false</default>
+                <label>USI/Carenet</label>
+            </value>
+            <value>
+                <fullName>Health Labs</fullName>
+                <default>false</default>
+                <label>Health Labs</label>
+            </value>
+            <value>
+                <fullName>Circle Engage</fullName>
+                <default>false</default>
+                <label>Circle Engage</label>
+            </value>
+            <value>
+                <fullName>MyHealthAngel</fullName>
+                <default>false</default>
+                <label>MyHealthAngel</label>
+            </value>
+            <value>
+                <fullName>Maxfort Medicare</fullName>
+                <default>false</default>
+                <label>Maxfort Medicare</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Migration_Bypass_Check</name>
+        <label>Migration Bypass Check</label>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_If_Create_or_Update</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Run Normally</defaultConnectorLabel>
+        <rules>
+            <name>Skip_For_Migration</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.Bypass_Lead_Automation</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Skip For Migration</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_If_Create_or_Update</name>
+        <label>Check If Create or Update</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>New_Lead</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNewLead</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>LSP_Quick_Add</targetReference>
+            </connector>
+            <label>New Lead</label>
+        </rules>
+        <rules>
+            <name>StatusChangedDisengaged</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>StatusChanged2Disengaged</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>LSP_Quick_Delete</targetReference>
+            </connector>
+            <label>Status Changed Disengaged</label>
+        </rules>
+        <rules>
+            <name>Status_Changed_Disqualified</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SatusChanged2Disqualified</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>LSP_Quick_Delete_2</targetReference>
+            </connector>
+            <label>Status Changed Disqualified</label>
+        </rules>
+    </decisions>
+    <description>Flow to automatically add, update or remove leads from the list</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Check if lead is new</description>
+        <name>IsNewLead</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>SatusChanged2Disqualified</name>
+        <dataType>Boolean</dataType>
+        <expression>ISCHANGED($Record.Status) &amp;&amp; (ISPICKVAL($Record.Status, &quot;Disqualified&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>Status changed to Disengaged</description>
+        <name>StatusChanged2Disengaged</name>
+        <dataType>Boolean</dataType>
+        <expression>ISCHANGED($Record.Status) &amp;&amp; ( ISPICKVAL($Record.Status, &quot;Disengaged&quot;))</expression>
+    </formulas>
+    <interviewLabel>F9 LSP Add or Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>F9 LSP - Lead Add or Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Add new leads to the list</description>
+        <name>LSP_Quick_Add</name>
+        <label>LSP Quick Add</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Add_to_f9list_id__c</field>
+            <value>
+                <stringValue>a0Kfn000001GUBFEA4</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>LSP_Quick_Delete</name>
+        <label>LSP Quick Delete</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>delete_from_f9list_id__c</field>
+            <value>
+                <stringValue>a0Kfn000001GUBFEA4</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>LSP_Quick_Delete_2</name>
+        <label>LSP Quick Delete 2</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>delete_from_f9list_id__c</field>
+            <value>
+                <stringValue>a0Kfn000001GUBFEA4</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Migration_Bypass_Check</targetReference>
+        </connector>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

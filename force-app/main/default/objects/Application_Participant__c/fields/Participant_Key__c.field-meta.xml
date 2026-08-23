@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Participant_Key__c</fullName>
+    <description>Application Id and Contact Id, stamped on save and unique. One person appears at most once on a given Application, so rerunning participant creation - whether the submission flow or the backfill - cannot duplicate them. Enforced by the database rather than by automation checking first, so concurrent runs cannot both slip through. Mirrors Enrollment_Member_Key__c on Enrollment Member.</description>
+    <externalId>true</externalId>
+    <label>Participant Key</label>
+    <length>50</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

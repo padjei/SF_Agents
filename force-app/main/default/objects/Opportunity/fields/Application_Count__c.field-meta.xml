@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application_Count__c</fullName>
+    <description>Every Application on this Opportunity. Maintained by the Application after-save flow, not a roll-up summary: Application is related to Opportunity by lookup rather than master-detail, so roll-up summaries are not available on this relationship.</description>
+    <externalId>false</externalId>
+    <label>Application Count</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

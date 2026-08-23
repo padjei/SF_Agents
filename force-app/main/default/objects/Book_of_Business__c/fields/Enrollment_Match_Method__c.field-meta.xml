@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enrollment_Match_Method__c</fullName>
+    <label>Enrollment Match Method</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Existing Link</fullName>
+                <default>false</default>
+                <label>Existing Link</label>
+            </value>
+            <value>
+                <fullName>Opportunity</fullName>
+                <default>false</default>
+                <label>Opportunity</label>
+            </value>
+            <value>
+                <fullName>Contact-Account-Year</fullName>
+                <default>false</default>
+                <label>Contact-Account-Year</label>
+            </value>
+            <value>
+                <fullName>Member-Identity-Year</fullName>
+                <default>false</default>
+                <label>Member-Identity-Year</label>
+            </value>
+            <value>
+                <fullName>Policy Number</fullName>
+                <default>false</default>
+                <label>Policy Number</label>
+            </value>
+            <value>
+                <fullName>Unmatched</fullName>
+                <default>false</default>
+                <label>Unmatched</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

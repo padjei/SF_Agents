@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MBI_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    $User.Id &lt;&gt; &quot;005fn000000qk8RAAQ&quot;,
+    ISPICKVAL(Type, &quot;Medicare&quot;), /* Check if Opportunity Type is Medicare */
+    IsClosed, /* Check if the Opportunity is in a closed stage */
+    OR(
+        ISBLANK(Medicare_Beneficiary_Identifier_MBI__c), /* Ensure the field is not blank */
+        CONTAINS(Medicare_Beneficiary_Identifier_MBI__c, &quot;-&quot;), /* Ensure no dashes */
+        NOT(REGEX(Medicare_Beneficiary_Identifier_MBI__c, &quot;^[A-Z0-9]*$&quot;)) /* Ensure no special chars or lowercase */
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Medicare_Beneficiary_Identifier_MBI__c</errorDisplayField>
+    <errorMessage>Please follow the appropriate format:
+
+No Blanks</errorMessage>
+</ValidationRule>

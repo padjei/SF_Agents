@@ -1,0 +1,33 @@
+<template>
+    <template lwc:if={showBanner}>
+        <div class={themeClass} role="status">
+            <div class={contentClass}>
+                <span class={iconContainerClass} title={variant}>
+                    <lightning-icon
+                        icon-name={resolvedIcon}
+                        size="small"
+                        variant={iconVariant}
+                        alternative-text={variant}
+                    ></lightning-icon>
+                </span>
+                <p class="banner-text">
+                    <template lwc:if={bannerTitle}>
+                        <strong>{bannerTitle}</strong>&nbsp;
+                    </template>
+                    {message}
+                </p>
+            </div>
+            <template lwc:if={dismissible}>
+                <lightning-button-icon
+                    class="banner-dismiss"
+                    icon-name="utility:close"
+                    variant={closeButtonVariant}
+                    size="small"
+                    alternative-text="Dismiss"
+                    title="Dismiss"
+                    onclick={handleDismiss}
+                ></lightning-button-icon>
+            </template>
+        </div>
+    </template>
+</template>

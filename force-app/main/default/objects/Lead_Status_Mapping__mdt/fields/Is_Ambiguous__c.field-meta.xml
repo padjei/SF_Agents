@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Ambiguous__c</fullName>
+    <label>Is Ambiguous</label>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+    <description>Route matching records to exception for Operations review rather than auto-mapping.</description>
+</CustomField>

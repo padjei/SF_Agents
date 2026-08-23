@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACA_FFM_ID_Eff_Date_Req</fullName>
+    <active>true</active>
+    <description>If it&apos;s an ACA Opp and in Application Submitted stage, then the FFM App ID and Effiective Date are required.</description>
+    <errorConditionFormula>AND(
+    $User.Id &lt;&gt; &quot;005fn000000qk8R&quot;,
+    ISPICKVAL(Type, &quot;ACA&quot;),
+    IsWon = TRUE,
+    PRIORVALUE(IsWon) = FALSE,
+    OR(
+        ISBLANK(FFM_ID__c),
+        ISBLANK(Effective_Date__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>FFM App ID and Effective Date fields are required.</errorMessage>
+</ValidationRule>

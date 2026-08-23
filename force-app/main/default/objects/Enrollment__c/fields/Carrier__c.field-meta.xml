@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Carrier__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>The carrier that issued this coverage. One of the criteria that splits Enrollments - the same Application with two carriers produces two Enrollments. Component of Enrollment_Key__c.</description>
+    <label>Carrier</label>
+    <referenceTo>Carrier__c</referenceTo>
+    <relationshipLabel>Enrollments</relationshipLabel>
+    <relationshipName>Enrollments</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

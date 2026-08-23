@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_Enrollment</fullName>
+    <availability>online</availability>
+    <description>Launches the Application Intake Form from the Application list view. Takes no parameters: the wizard asks for the Opportunity first and derives the Account from it. The previous URL pointed at X2024_Enrollment_Form and passed {!Account.Id}, which does not resolve in an Application context.</description>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>New Application</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>false</requireRowSelection>
+    <url>/flow/Application_Intake_Form</url>
+</WebLink>

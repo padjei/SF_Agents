@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Name__c</fullName>
+    <description>The plan this Application is for. Reads the Opportunity Product name in a single hop - formulas cannot traverse Opportunity Product through to Product2, so the line is the closest place the product name is reachable.</description>
+    <externalId>false</externalId>
+    <formula>Opportunity_Product__r.Product_Name__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Product</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submission_Platform__c</fullName>
+    <description>Summary of the primary Application's Submission Source. A formula rather than a stored field because the requirement makes the Application the authoritative record and the Opportunity a summary view - storing it twice invites the two disagreeing.</description>
+    <externalId>false</externalId>
+    <formula>TEXT(Application__r.Submission_Source__c)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <label>Submission Platform</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

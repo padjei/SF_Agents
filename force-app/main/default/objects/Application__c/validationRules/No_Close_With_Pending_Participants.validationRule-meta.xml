@@ -2,14 +2,21 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>No_Close_With_Pending_Participants</fullName>
     <active>true</active>
-    <description>One participant's denial or withdrawal must not close the Application while others remain active.</description>
+    <description>No final outcome while a participant still awaits one. Fires only as the outcome is set, not on every later participant change - otherwise reopening a participant would be blocked instead of simply re-deriving the outcome.</description>
     <errorConditionFormula>AND(
-  OR(
-    ISPICKVAL(Application_Status__c, "Denied"),
-    ISPICKVAL(Application_Status__c, "Withdrawn"),
-    ISPICKVAL(Application_Status__c, "Cancelled")
-  ),
-  Pending_Participant_Count__c &gt; 0
+  OR(ISNEW(), ISCHANGED(Application_Outcome__c)),
+  AND(
+    OR(
+      ISPICKVAL(Application_Outcome__c, "Approved"),
+      ISPICKVAL(Application_Outcome__c, "Partially Approved"),
+      ISPICKVAL(Application_Outcome__c, "Denied"),
+      ISPICKVAL(Application_Outcome__c, "Withdrawn"),
+      ISPICKVAL(Application_Outcome__c, "Cancelled"),
+      ISPICKVAL(Application_Outcome__c, "Expired")
+    ),
+    Pending_Participant_Count__c &gt; 0
+  )
 )</errorConditionFormula>
-    <errorMessage>This Application still has participants awaiting an outcome and cannot be closed. Resolve every participant first, or use Partially Approved.</errorMessage>
+    <errorDisplayField>Application_Outcome__c</errorDisplayField>
+    <errorMessage>This Application still has participants awaiting an outcome. Resolve every participant before setting a final Application Outcome.</errorMessage>
 </ValidationRule>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Confirmation_Source__c</fullName>
+    <description>Where the confirmation came from. Values as specified in requirement section 2.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Which export confirmed this Opportunity, or Manual Exception Review where it was confirmed by hand.</inlineHelpText>
+    <label>Confirmation Source</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>HealthSherpa Export</fullName>
+                <default>false</default>
+                <label>HealthSherpa Export</label>
+            </value>
+            <value>
+                <fullName>Sunfire Export</fullName>
+                <default>false</default>
+                <label>Sunfire Export</label>
+            </value>
+            <value>
+                <fullName>Manual Exception Review</fullName>
+                <default>false</default>
+                <label>Manual Exception Review</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

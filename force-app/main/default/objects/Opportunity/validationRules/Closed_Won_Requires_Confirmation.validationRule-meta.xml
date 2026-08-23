@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closed_Won_Requires_Confirmation</fullName>
+    <active>true</active>
+    <description>Section 10's entry conditions for Closed Won. Manually Confirmed is itself the documented exception, so it satisfies the confirmation number and linked export tests - the manual reason and approver are already required by their own rule.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(StageName)),
+  ISPICKVAL(StageName, "Closed Won"),
+  OR(
+    Submitted_Application_Count__c = 0,
+    NOT(All_Required_Applications_Confirmed__c),
+    AND(
+      NOT(ISPICKVAL(External_Confirmation_Status__c, "Confirmed")),
+      NOT(ISPICKVAL(External_Confirmation_Status__c, "Manually Confirmed"))
+    ),
+    ISBLANK(TEXT(Confirmation_Source__c)),
+    ISBLANK(Application_Confirmed_Date_Time__c),
+    AND(
+      ISPICKVAL(External_Confirmation_Status__c, "Confirmed"),
+      OR(
+        ISBLANK(Confirmation_Number__c),
+        AND(ISBLANK(Sunfire_Export__c), ISBLANK(HS_Export_Data__c))
+      )
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage>Closed Won requires a submitted and confirmed Application, a Confirmation Source and Confirmed Date/Time, and either a confirmation number with a linked carrier export or an approved manual confirmation.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Effectuation_Not_On_Create</fullName>
+    <active>true</active>
+    <description>Creating an Enrollment records that coverage was issued, not that it is in force. Effectuation is a later, separately evidenced event - first premium paid - so it can only be set on a subsequent update. Keeps issued and effectuated distinct states.</description>
+    <errorConditionFormula>AND(
+  ISNEW(),
+  Effectuated__c
+)</errorConditionFormula>
+    <errorDisplayField>Effectuated__c</errorDisplayField>
+    <errorMessage>An Enrollment cannot be created as already effectuated. Create the Enrollment first, then mark it effectuated when the first premium is confirmed paid.</errorMessage>
+</ValidationRule>

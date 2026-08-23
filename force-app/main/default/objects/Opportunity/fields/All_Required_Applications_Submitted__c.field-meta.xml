@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Required_Applications_Submitted__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set when every Application on the Opportunity has been submitted. Gates the advance to Pending Carrier. Maintained by the Application after-save flow.</description>
+    <externalId>false</externalId>
+    <label>All Required Applications Submitted</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

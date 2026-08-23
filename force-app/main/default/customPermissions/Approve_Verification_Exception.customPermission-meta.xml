@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <isLicensed>false</isLicensed>
+    <label>Approve Verification Exception</label>
+    <description>Permits setting Verification Status to Exception Approved, which lets an Opportunity move past Discovery without completed verification. Restricted because it waives an identity and eligibility check.</description>
+</CustomPermission>

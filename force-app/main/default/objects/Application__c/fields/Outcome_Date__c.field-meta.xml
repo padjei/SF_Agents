@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Date__c</fullName>
+    <description>The date the application reached its final outcome. Required once the outcome is no longer Pending, including for an application created in error that was never submitted.</description>
+    <inlineHelpText>Date this application reached its final outcome. Required as soon as the outcome is anything other than Pending.</inlineHelpText>
+    <label>Outcome Date</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application__c</fullName>
+    <description>The Application this product line was submitted under. One Application covers its anchor product plus any compatible ancillary lines, so the relationship lives here on the child rather than needing a junction - a line belongs to at most one Application. This also makes "the same product cannot appear twice on one Application" true by construction, and a resubmission is expressed by repointing the line at the new Application.</description>
+    <label>Application</label>
+    <referenceTo>Application__c</referenceTo>
+    <relationshipLabel>Opportunity Products</relationshipLabel>
+    <relationshipName>Opportunity_Products</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

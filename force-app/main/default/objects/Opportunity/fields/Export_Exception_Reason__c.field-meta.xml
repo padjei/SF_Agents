@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Export_Exception_Reason__c</fullName>
+    <description>Why the export could not confirm this Opportunity. The requirement names the field but not its values; these cover the failure modes the matching flows can actually distinguish - nothing found, more than one found, or found but disagreeing.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Required when External Confirmation Status is Exception.</inlineHelpText>
+    <label>Export Exception Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No Matching Export Record</fullName>
+                <default>false</default>
+                <label>No Matching Export Record</label>
+            </value>
+            <value>
+                <fullName>Multiple Matching Export Records</fullName>
+                <default>false</default>
+                <label>Multiple Matching Export Records</label>
+            </value>
+            <value>
+                <fullName>Conflicting Plan Data</fullName>
+                <default>false</default>
+                <label>Conflicting Plan Data</label>
+            </value>
+            <value>
+                <fullName>Conflicting Effective Date</fullName>
+                <default>false</default>
+                <label>Conflicting Effective Date</label>
+            </value>
+            <value>
+                <fullName>Conflicting Subscriber Identifier</fullName>
+                <default>false</default>
+                <label>Conflicting Subscriber Identifier</label>
+            </value>
+            <value>
+                <fullName>Export Missing Required Data</fullName>
+                <default>false</default>
+                <label>Export Missing Required Data</label>
+            </value>
+            <value>
+                <fullName>Application Not Found in Export</fullName>
+                <default>false</default>
+                <label>Application Not Found in Export</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

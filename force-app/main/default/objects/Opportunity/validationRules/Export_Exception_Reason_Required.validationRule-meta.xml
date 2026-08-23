@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Export_Exception_Reason_Required</fullName>
+    <active>true</active>
+    <description>Section 9: an Exception must say why, otherwise the exception queue is a list of failures with no triage information.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(External_Confirmation_Status__c, "Exception"),
+  ISBLANK(TEXT(Export_Exception_Reason__c))
+)</errorConditionFormula>
+    <errorMessage>Select an Export Exception Reason when the External Confirmation Status is Exception.</errorMessage>
+</ValidationRule>

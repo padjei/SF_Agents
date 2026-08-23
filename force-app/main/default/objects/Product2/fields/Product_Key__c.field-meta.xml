@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Key__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Composite duplicate control, stamped on save by Product - Before Save: Carrier, Family, Plan Identifier, Coverage Year and the first 80 characters of the name. Unique, so the database rejects a second plan with the same combination rather than relying on anyone checking first. Product name is included because the same carrier can offer distinct plans that share a HIOS prefix.</description>
+    <externalId>true</externalId>
+    <label>Product Key</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

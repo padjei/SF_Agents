@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partial_Requires_Mixed_Outcomes</fullName>
+    <active>true</active>
+    <description>Partially Approved means some succeeded and some did not. Fires only as the outcome is set, so changing the last unsuccessful participant re-derives the outcome instead of being rejected.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(Application_Outcome__c)),
+  AND(
+    ISPICKVAL(Application_Outcome__c, "Partially Approved"),
+    OR(
+      Approved_Participant_Count__c = 0,
+      Unsuccessful_Participant_Count__c = 0
+    )
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Application_Outcome__c</errorDisplayField>
+    <errorMessage>Partially Approved needs both an approved participant and an unsuccessful one. Use Approved or Denied if every participant had the same result.</errorMessage>
+</ValidationRule>

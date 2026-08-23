@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Active_Medicare_Product_Count__c</fullName>
-    <description>Counts only Active Medicare product lines. Drives the ACA/Medicare exclusivity rule - "actively pursued" excludes Superseded and Not Pursued lines so product-change history does not block a legitimate switch.</description>
+    <description>Counts only Active Medicare product lines. Drives the ACA/Medicare exclusivity rule - "actively pursued" excludes Superseded and Not Pursued lines so product-change history does not block a legitimate switch. Filters on the line's stamped Product_Family__c because roll-up filters cannot reach through to Product2.Family.</description>
     <label>Active Medicare Product Count</label>
     <summaryFilterItems>
-        <field>OpportunityLineItem.Product_Category__c</field>
+        <field>OpportunityLineItem.Product_Family__c</field>
         <operation>equals</operation>
         <value>Medicare</value>
     </summaryFilterItems>

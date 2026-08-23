@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MBI_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    $User.Id &lt;&gt; &quot;005fn000000qk8RAAQ&quot;,
+    ISPICKVAL(Type, &quot;Medicare&quot;),
+    IsWon = TRUE,
+    PRIORVALUE(IsWon) = FALSE,
+    ISBLANK(Medicare_Beneficiary_Identifier_MBI__c),
+    CloseDate &gt;= DATE(2023, 12, 8)
+)</errorConditionFormula>
+    <errorMessage>Medicare Beneficiary Identifier (MBI) is required.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customObject>true</customObject>
+    <description>Makes the Application object reachable from the App Launcher. Without a tab the object is invisible in navigation even to a System Administrator holding full object permissions.</description>
+    <motif>Custom20: Bank</motif>
+</CustomTab>

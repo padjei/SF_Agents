@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Lead__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The Lead this Opportunity was created from during remediation. Required by the remediation guide for reconciliation and auditability, and it is what makes the run re-runnable without duplicating.</description>
+    <externalId>false</externalId>
+    <label>Source Lead</label>
+    <referenceTo>Lead</referenceTo>
+    <relationshipLabel>Remediated Opportunities</relationshipLabel>
+    <relationshipName>Remediated_Opportunities</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

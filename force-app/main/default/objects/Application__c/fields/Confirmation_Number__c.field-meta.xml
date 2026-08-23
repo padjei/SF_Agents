@@ -2,10 +2,12 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Confirmation_Number__c</fullName>
     <description>FFM App ID (HealthSherpa/ACA) or enrollment code (Sunfire/Medicare).</description>
-    <label>Confirmation Number</label>
     <externalId>true</externalId>
+    <label>Confirmation Number</label>
     <length>60</length>
-    <unique>false</unique>
+    <required>false</required>
     <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
     <type>Text</type>
+    <unique>false</unique>
 </CustomField>

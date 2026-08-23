@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Effectuation_Requires_Live_Coverage</fullName>
+    <active>true</active>
+    <description>Coverage that was denied, withdrawn or never took force cannot also be effectuated. These terminal stages are the Path 2 outcome: the Enrollment survives as an audit record of the App ID and is never deleted, but it must not read as live coverage.</description>
+    <errorConditionFormula>AND(
+  Effectuated__c,
+  OR(
+    ISPICKVAL(Stage__c, "Denied"),
+    ISPICKVAL(Stage__c, "Not Effectuated"),
+    ISPICKVAL(Stage__c, "Withdrawn"),
+    ISPICKVAL(Stage__c, "Not Eligible")
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Effectuated__c</errorDisplayField>
+    <errorMessage>An Enrollment in a denied, withdrawn, not eligible or not effectuated stage cannot be marked effectuated. Correct the stage first if coverage did take force.</errorMessage>
+</ValidationRule>

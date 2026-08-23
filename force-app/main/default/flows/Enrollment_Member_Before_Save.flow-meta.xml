@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <name>Stamp_Member_Key</name>
+        <label>Stamp member key</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Enrollment_Member_Key__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>f_MemberKey</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Stamps a unique Enrollment plus Contact key so one person can appear at most once on a given Enrollment. This is what makes the member-creation automation safe to rerun - the database rejects the second row rather than the automation having to check for it first, so two concurrent runs cannot both slip through. Both source fields are required on the object, so the key is never partially formed.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>f_MemberKey</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Enrollment__c} &amp; &quot;|&quot; &amp; {!$Record.Contact__c}</expression>
+    </formulas>
+    <interviewLabel>Enrollment Member - Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Enrollment Member - Before Save</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Stamp_Member_Key</targetReference>
+        </connector>
+        <object>Enrollment_Member__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>10</triggerOrder>
+</Flow>

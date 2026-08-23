@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requested_Date_In_Coverage_Year</fullName>
+    <active>true</active>
+    <description>A requested start date outside the Opportunity coverage year means the wrong year is being applied for. Both sides must be populated for the rule to fire.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Requested_Effective_Date__c)),
+  NOT(ISBLANK(Coverage_Year__c)),
+  TEXT(YEAR(Requested_Effective_Date__c)) &lt;&gt; Coverage_Year__c
+)</errorConditionFormula>
+    <errorDisplayField>Requested_Effective_Date__c</errorDisplayField>
+    <errorMessage>Requested Effective Date must fall within the Opportunity's coverage year.</errorMessage>
+</ValidationRule>

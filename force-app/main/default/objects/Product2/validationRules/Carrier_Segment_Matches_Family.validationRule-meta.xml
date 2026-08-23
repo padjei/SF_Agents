@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Carrier_Segment_Matches_Family</fullName>
+    <active>true</active>
+    <description>A plan's family must agree with its carrier's category. Dental, Vision and Life carriers count as Ancillary. Health and Other are exempt because they do not identify a segment - the same exemption the existing Opp_Type_vs_Carrier_Ttype rule makes.</description>
+    <errorConditionFormula>AND(
+  IsActive,
+  NOT(ISBLANK(Carrier__c)),
+  NOT(ISPICKVAL(Family, "")),
+  NOT(ISPICKVAL(Carrier__r.Category__c, "Health")),
+  NOT(ISPICKVAL(Carrier__r.Category__c, "Other")),
+  TEXT(Family) &lt;&gt;
+    CASE(TEXT(Carrier__r.Category__c),
+      "Dental", "Ancillary",
+      "Vision", "Ancillary",
+      "Life",   "Ancillary",
+      TEXT(Carrier__r.Category__c))
+)</errorConditionFormula>
+    <errorDisplayField>Family</errorDisplayField>
+    <errorMessage>Product Family does not match the Carrier's category. A Dental, Vision or Life carrier offers Ancillary plans; an ACA carrier offers ACA plans; a Medicare carrier offers Medicare plans.</errorMessage>
+</ValidationRule>

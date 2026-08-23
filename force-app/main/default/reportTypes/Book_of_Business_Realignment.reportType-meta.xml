@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Book_of_Business__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <label>Book of Business Realignment</label>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Enrollment__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Enrollment_Match_Method__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Exception_Reason__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Migration_Batch_Id__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Migration_Date_Time__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Policy_Number__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Policy__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Member_First_Name__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Member_Last_Name__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Member_DOB__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Contact__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Opportunity__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Effective_Date__c</field><table>Book_of_Business__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Carrier__c</field><table>Book_of_Business__c</table></columns>
+        <masterLabel>Book of Business</masterLabel>
+    </sections>
+</ReportType>

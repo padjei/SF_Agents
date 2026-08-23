@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Confirmation_Requires_Submission</fullName>
+    <active>true</active>
+    <description>A confirmation number is something the platform hands back on submission, so it cannot exist before one.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Confirmation_Number__c)),
+  ISBLANK(Submitted_Date_Time__c)
+)</errorConditionFormula>
+    <errorDisplayField>Confirmation_Number__c</errorDisplayField>
+    <errorMessage>A Confirmation Number cannot be recorded before the Application has been submitted. Set the Submitted Date/Time first.</errorMessage>
+</ValidationRule>

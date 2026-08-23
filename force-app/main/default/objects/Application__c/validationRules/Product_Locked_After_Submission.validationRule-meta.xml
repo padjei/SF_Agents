@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Locked_After_Submission</fullName>
+    <active>true</active>
+    <description>A submitted application belongs to the product it was filed for. The correction path is to mark it Created in Error and raise a new one, not to silently repoint it. Holders of Application Data Correction may override.</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  NOT(ISBLANK(PRIORVALUE(Submitted_Date_Time__c))),
+  ISCHANGED(Opportunity_Product__c),
+  NOT($Permission.Application_Data_Correction)
+)</errorConditionFormula>
+    <errorDisplayField>Opportunity_Product__c</errorDisplayField>
+    <errorMessage>The Opportunity Product cannot be changed after submission. Mark this Application Created in Error and create the correct one instead.</errorMessage>
+</ValidationRule>

@@ -6,9 +6,11 @@
     <summaryFilterItems>
         <field>Application_Participant__c.Is_Primary_Applicant__c</field>
         <operation>equals</operation>
-        <value>true</value>
+        <value>True</value>
     </summaryFilterItems>
     <summaryForeignKey>Application_Participant__c.Application__c</summaryForeignKey>
     <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
     <type>Summary</type>
 </CustomField>

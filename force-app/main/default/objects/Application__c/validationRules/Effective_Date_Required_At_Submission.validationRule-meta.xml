@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Effective_Date_Required_At_Submission</fullName>
+    <active>true</active>
+    <description>Section 8: Potential Effective Date is required before submission. Enforced on Application because that is the authoritative record - the Opportunity's Potential Effective Date is a formula reading this field.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Submitted_Date_Time__c)),
+  ISBLANK(Requested_Effective_Date__c)
+)</errorConditionFormula>
+    <errorDisplayField>Requested_Effective_Date__c</errorDisplayField>
+    <errorMessage>Enter the Requested Effective Date before submitting this Application.</errorMessage>
+</ValidationRule>

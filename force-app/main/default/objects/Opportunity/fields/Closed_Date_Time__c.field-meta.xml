@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closed_Date_Time__c</fullName>
+    <description>Close Date is a date; this records the moment of closure. Stamped by the before-save flow on entry to Closed Won or Closed Lost.</description>
+    <externalId>false</externalId>
+    <label>Closed Date/Time</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

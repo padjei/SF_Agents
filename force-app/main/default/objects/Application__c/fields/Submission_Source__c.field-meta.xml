@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submission_Source__c</fullName>
+    <description>The platform the application was filed through. Replaces Source_Platform__c. Sunfire was deliberately dropped from the approved list, so Medicare submissions filed through it should be recorded as Carrier Portal until a value is added back.</description>
+    <inlineHelpText>Where this application was filed. Choose Salesforce Manual Entry for applications keyed directly into Salesforce.</inlineHelpText>
+    <label>Submission Source / Platform</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>HealthSherpa</fullName>
+                <default>false</default>
+                <label>HealthSherpa</label>
+            </value>
+            <value>
+                <fullName>Healthcare.gov</fullName>
+                <default>false</default>
+                <label>Healthcare.gov (Health Insurance Marketplace)</label>
+            </value>
+            <value>
+                <fullName>State Marketplace</fullName>
+                <default>false</default>
+                <label>State Marketplace</label>
+            </value>
+            <value>
+                <fullName>Carrier Portal</fullName>
+                <default>false</default>
+                <label>Carrier Portal</label>
+            </value>
+            <value>
+                <fullName>Salesforce Manual Entry</fullName>
+                <default>false</default>
+                <label>Salesforce Manual Entry</label>
+            </value>
+            <value>
+                <fullName>Paper</fullName>
+                <default>false</default>
+                <label>Paper</label>
+            </value>
+            <value>
+                <fullName>Data Migration</fullName>
+                <default>false</default>
+                <label>Data Migration</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

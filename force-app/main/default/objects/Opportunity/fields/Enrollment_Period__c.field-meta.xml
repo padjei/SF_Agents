@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enrollment_Period__c</fullName>
+    <description>The window this household is enrolling under. Covers both sides of the book: OEP and SEP for ACA, AEP, MA OEP and ICEP for Medicare.</description>
+    <externalId>false</externalId>
+    <label>Enrollment Period</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Open Enrollment (OEP)</fullName>
+                <default>false</default>
+                <label>Open Enrollment (OEP)</label>
+            </value>
+            <value>
+                <fullName>Special Enrollment (SEP)</fullName>
+                <default>false</default>
+                <label>Special Enrollment (SEP)</label>
+            </value>
+            <value>
+                <fullName>Annual Enrollment (AEP)</fullName>
+                <default>false</default>
+                <label>Annual Enrollment (AEP)</label>
+            </value>
+            <value>
+                <fullName>Medicare Advantage OEP</fullName>
+                <default>false</default>
+                <label>Medicare Advantage OEP</label>
+            </value>
+            <value>
+                <fullName>Initial Coverage Election (ICEP)</fullName>
+                <default>false</default>
+                <label>Initial Coverage Election (ICEP)</label>
+            </value>
+            <value>
+                <fullName>Medicaid or CHIP Year-Round</fullName>
+                <default>false</default>
+                <label>Medicaid or CHIP Year-Round</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

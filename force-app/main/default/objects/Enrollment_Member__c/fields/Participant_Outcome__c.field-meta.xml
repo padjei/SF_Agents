@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Participant_Outcome__c</fullName>
+    <description>The linked participant's outcome, surfaced on the member row so the applied-for versus received-coverage comparison is visible in reports without a second report type. Formula rather than stored so it cannot drift from the participant record.</description>
+    <formula>TEXT(Application_Participant__r.Participant_Outcome__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Participant Outcome</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

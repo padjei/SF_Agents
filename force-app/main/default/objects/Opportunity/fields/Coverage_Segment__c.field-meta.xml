@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Coverage_Segment__c</fullName>
+    <description>Coverage Segment is Product Family, confirmed 17 Aug 2026. Derived rather than stored: it reads the Primary Opportunity Product once one is nominated, and falls back to the Product Assessment Type during Discovery, so it is populated across the whole lifecycle without anyone maintaining it.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  NOT(ISBLANK(Primary_Opportunity_Product__c)),
+  TEXT(Primary_Opportunity_Product__r.Product_Family__c),
+  TEXT(Product_Assessment_Type__c)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <label>Coverage Segment</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Verification_Required_Past_Discovery</fullName>
+    <active>true</active>
+    <description>Section 2: an Opportunity cannot advance beyond Discovery until verification is completed or an authorized exception is recorded. Gated on the stage transition so legacy records stay editable.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(StageName)),
+  OR(
+    ISPICKVAL(StageName, "Quoted"),
+    ISPICKVAL(StageName, "Application"),
+    ISPICKVAL(StageName, "Pending Carrier"),
+    ISPICKVAL(StageName, "Closed Won")
+  ),
+  NOT(ISPICKVAL(Verification_Status__c, "Verified")),
+  NOT(ISPICKVAL(Verification_Status__c, "Exception Approved"))
+)</errorConditionFormula>
+    <errorMessage>Complete verification, or record an approved verification exception, before moving this Opportunity past Discovery.</errorMessage>
+</ValidationRule>

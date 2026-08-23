@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Household_Income__c</fullName>
+    <description>Sum of Annual_Income__c across every Participant on this Application. Master-detail makes this possible - Application_Participant__c.Application__c cascades and rolls up by design.</description>
+    <label>Household Income</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <summarizedField>Application_Participant__c.Annual_Income__c</summarizedField>
+    <summaryForeignKey>Application_Participant__c.Application__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <type>Summary</type>
+</CustomField>

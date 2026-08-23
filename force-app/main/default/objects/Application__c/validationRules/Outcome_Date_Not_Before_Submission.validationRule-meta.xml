@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Date_Not_Before_Submission</fullName>
+    <active>true</active>
+    <description>An application cannot be decided before it was filed. Only checked when a submission timestamp exists, so a Created in Error record that was never submitted is unaffected.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Outcome_Date__c)),
+  NOT(ISBLANK(Submitted_Date_Time__c)),
+  Outcome_Date__c &lt; DATEVALUE(Submitted_Date_Time__c)
+)</errorConditionFormula>
+    <errorDisplayField>Outcome_Date__c</errorDisplayField>
+    <errorMessage>Outcome Date cannot be earlier than the Submitted Date/Time.</errorMessage>
+</ValidationRule>

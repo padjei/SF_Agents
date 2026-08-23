@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Effectuation_Requires_Date</fullName>
+    <active>true</active>
+    <description>Keeps the effectuation flag and its date in lockstep in both directions. Needs no legacy exemption: both fields are new, so every existing record sits at false plus blank, which the rule permits.</description>
+    <errorConditionFormula>OR(
+  AND(Effectuated__c, ISBLANK(Effectuation_Date__c)),
+  AND(NOT(Effectuated__c), NOT(ISBLANK(Effectuation_Date__c)))
+)</errorConditionFormula>
+    <errorDisplayField>Effectuation_Date__c</errorDisplayField>
+    <errorMessage>Effectuated and Effectuation Date must be set together. Provide the date coverage took force, or clear both.</errorMessage>
+</ValidationRule>

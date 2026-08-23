@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Carrier_Name__c</fullName>
+    <description>The carrier behind the anchor product, read from the line rather than the catalogue because formulas cannot traverse Opportunity Product through to Product2. The line-level carrier is stamped from the product by Opportunity Product - Before Save.</description>
+    <externalId>false</externalId>
+    <formula>Opportunity_Product__r.Carrier__r.Name</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Carrier</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

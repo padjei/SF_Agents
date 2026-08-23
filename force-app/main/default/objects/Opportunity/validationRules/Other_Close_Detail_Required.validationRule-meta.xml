@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Other_Close_Detail_Required</fullName>
+    <active>true</active>
+    <description>An Other closure carries no information on its own, so the agent must say what happened in their own words.</description>
+    <errorConditionFormula>AND(
+  OR(
+    ISPICKVAL(Close_Disposition__c, "Other"),
+    ISPICKVAL(Loss_Reason__c, "Other - Not Listed")
+  ),
+  ISBLANK(Close_Reason_Detail__c)
+)</errorConditionFormula>
+    <errorMessage>Other Close Reason Detail is required when the Close Disposition is Other or the Close Reason is Other - Not Listed.</errorMessage>
+</ValidationRule>

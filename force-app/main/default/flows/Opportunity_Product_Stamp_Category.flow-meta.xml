@@ -3,14 +3,14 @@
     <apiVersion>67.0</apiVersion>
     <assignments>
         <name>Stamp_Category</name>
-        <label>Stamp Category</label>
+        <label>Stamp Family</label>
         <locationX>176</locationX>
         <locationY>350</locationY>
         <assignmentItems>
-            <assignToReference>$Record.Product_Category__c</assignToReference>
+            <assignToReference>$Record.Product_Family__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Get_Product.Product_Category__c</elementReference>
+                <elementReference>Get_Product.Family</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -21,10 +21,10 @@
             </value>
         </assignmentItems>
     </assignments>
-    <description>Copies Product_Category__c from the Product onto the Opportunity Product. A stored value is required because roll-up summary filters reject cross-object formulas as non-deterministic, and the ACA/Medicare exclusivity roll-ups on Opportunity filter on this field.</description>
+    <description>Copies the standard Family field from the Product onto the Opportunity Product as Product_Family__c. A stored value is required because roll-up summary filters reject cross-object formulas as non-deterministic, and the ACA/Medicare exclusivity roll-ups on Opportunity filter on this field. The flow's API name still says Stamp_Category for historical reasons; renaming it would orphan the active version.</description>
     <environments>Default</environments>
     <interviewLabel>Opportunity Product - Stamp Category {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Opportunity Product - Stamp Category</label>
+    <label>Opportunity Product - Stamp Family</label>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <name>Get_Product</name>
@@ -46,7 +46,7 @@
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Product2</object>
         <queriedFields>Id</queriedFields>
-        <queriedFields>Product_Category__c</queriedFields>
+        <queriedFields>Family</queriedFields>
         <queriedFields>ProductCode</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
@@ -68,6 +68,6 @@
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
     <triggerOrder>10</triggerOrder>
 </Flow>

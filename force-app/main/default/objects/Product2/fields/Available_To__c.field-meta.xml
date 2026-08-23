@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Available_To__c</fullName>
+    <description>Last date this plan may be selected for new activity. Blank means no end restriction. Passing this date stops new selection but leaves existing Opportunity Products, Applications and Enrollments untouched.</description>
+    <inlineHelpText>Last date this plan can be sold. Leave blank if there is no end restriction.</inlineHelpText>
+    <label>Available To</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Date</type>
+</CustomField>

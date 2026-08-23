@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Product_Needs_Carrier_Family</fullName>
+    <active>true</active>
+    <description>An active product is a sellable carrier plan, so it must say whose plan it is and which segment it belongs to. Scoped to active products rather than made field-required, so retired plans referenced by historical records stay editable.</description>
+    <errorConditionFormula>AND(
+  IsActive,
+  OR(
+    ISBLANK(Carrier__c),
+    ISPICKVAL(Family, "")
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Carrier__c</errorDisplayField>
+    <errorMessage>An active product must have both a Carrier and a Product Family. Set them, or deactivate the product.</errorMessage>
+</ValidationRule>

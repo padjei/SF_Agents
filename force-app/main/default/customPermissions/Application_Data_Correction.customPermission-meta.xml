@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allows changing the Opportunity Product on an Application after submission. Administrators and an approved data-correction role only; the normal path is to mark the wrong record Created in Error and raise a new Application.</description>
+    <isLicensed>false</isLicensed>
+    <label>Application Data Correction</label>
+</CustomPermission>

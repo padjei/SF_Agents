@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enrollment_Requires_Member_When_Enrolled</fullName>
+    <active>true</active>
+    <description>A completed Enrollment must name at least one covered individual. Scoped to Enrollments with an Application so the legacy population is exempt. Insert is excluded because the roll-up reads zero at creation, which would make creation impossible.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Application__c)),
+  NOT(ISNEW()),
+  OR(
+    ISPICKVAL(Stage__c, "Enrolled"),
+    Effectuated__c
+  ),
+  Member_Count__c = 0
+)</errorConditionFormula>
+    <errorDisplayField>Stage__c</errorDisplayField>
+    <errorMessage>An Enrolled or effectuated Enrollment must have at least one Enrollment Member. Add the individuals who actually received coverage before setting this stage.</errorMessage>
+</ValidationRule>

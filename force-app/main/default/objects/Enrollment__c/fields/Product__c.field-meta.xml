@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The product this Enrollment issues coverage for. Stamped by the Enrollment - Before Save flow from the Application&apos;s Opportunity Product, so it cannot drift from the Opportunity. Product is one of the criteria that splits Enrollments, and it is a component of Enrollment_Key__c. No delete constraint: Product2 does not accept cascade or restrict on inbound lookups, so product deletion is instead guarded by the standard block on deleting a product that is on a line item.</description>
+    <label>Product</label>
+    <referenceTo>Product2</referenceTo>
+    <relationshipLabel>Enrollments</relationshipLabel>
+    <relationshipName>Enrollments</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns><field>Book_of_Business__c$Name</field></columns>
+    <columns><field>Book_of_Business__c$Policy_Number__c</field></columns>
+    <columns><field>Book_of_Business__c$Member_First_Name__c</field></columns>
+    <columns><field>Book_of_Business__c$Member_Last_Name__c</field></columns>
+    <columns><field>Book_of_Business__c$Member_DOB__c</field></columns>
+    <columns><field>Book_of_Business__c$Contact__c</field></columns>
+    <columns><field>Book_of_Business__c$Effective_Date__c</field></columns>
+    <columns><field>Book_of_Business__c$Policy__c</field></columns>
+    <columns><field>Book_of_Business__c$Migration_Batch_Id__c</field></columns>
+    <filter>
+        <criteriaItems>
+            <column>Book_of_Business__c$Exception_Reason__c</column>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Book_of_Business__c$Exception_Reason__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Book of Business Migration Exceptions</name>
+    <reportType>Book_of_Business_Realignment__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+</Report>

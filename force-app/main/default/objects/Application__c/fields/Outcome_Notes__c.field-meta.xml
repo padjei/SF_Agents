@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Notes__c</fullName>
+    <description>Free-text explanation, required when an Other value is chosen for Outcome Reason or Submission Source. Must not be used for Social Security numbers, financial details, medical information or immigration documentation - the help text says so at the point of entry, and field-level security should restrict it accordingly.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Explain the outcome when the reason or submission source is Other. Do not enter Social Security numbers, financial, medical or immigration details.</inlineHelpText>
+    <label>Outcome Notes</label>
+    <length>4000</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <name>Stamp_Product_Key</name>
+        <label>Stamp product key</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Product_Key__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>f_ProductKey</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Stamps the composite duplicate-control key on Product. Carrier, family, plan identifier, coverage year and the first 80 characters of the name. The field is unique, so the database rejects a duplicate plan rather than the automation having to look for one first - which also means two concurrent creations cannot both slip through.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>f_ProductKey</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Carrier__c}), &quot;NOCARRIER&quot;, {!$Record.Carrier__c}) &amp; &quot;|&quot;
+&amp; IF(ISPICKVAL({!$Record.Family}, &quot;&quot;), &quot;NOFAMILY&quot;, TEXT({!$Record.Family})) &amp; &quot;|&quot;
+&amp; IF(ISBLANK({!$Record.Plan_Identifier__c}), &quot;NOPLANID&quot;, {!$Record.Plan_Identifier__c}) &amp; &quot;|&quot;
+&amp; IF(ISBLANK({!$Record.Coverage_Year__c}), &quot;NOYEAR&quot;, {!$Record.Coverage_Year__c}) &amp; &quot;|&quot;
+&amp; LEFT({!$Record.Name}, 80)</expression>
+    </formulas>
+    <interviewLabel>Product - Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Product - Before Save</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Stamp_Product_Key</targetReference>
+        </connector>
+        <object>Product2</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>10</triggerOrder>
+</Flow>

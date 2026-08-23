@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Termination_Date_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    TEXT(StageName) = &quot;Terminated&quot;,
+    ISBLANK(Termination_Date__c),
+    $User.Id &lt;&gt; &quot;005fn000000qk8RAAQ&quot;
+)</errorConditionFormula>
+    <errorMessage>Please fill out the Termination Date.</errorMessage>
+</ValidationRule>

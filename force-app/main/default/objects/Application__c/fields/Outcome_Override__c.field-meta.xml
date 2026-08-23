@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Override__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Locks the Application Outcome against automatic recalculation. Set this when a reviewer has made an approved manual exception that participant-level aggregation would otherwise overwrite. The outcome field is history-tracked, so the exception and anything that preceded it remain auditable.</description>
+    <inlineHelpText>Tick to stop the participant-outcome automation from recalculating this Application's outcome. Use for approved manual exceptions only.</inlineHelpText>
+    <label>Outcome Override</label>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

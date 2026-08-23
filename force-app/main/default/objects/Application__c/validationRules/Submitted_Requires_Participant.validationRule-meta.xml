@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submitted_Requires_Participant</fullName>
+    <active>true</active>
+    <description>An application cannot be submitted without naming who applied. Submission is now Submitted Date/Time being populated, not a Draft status. Insert is excluded because the participant roll-up reads zero at creation.</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  NOT(ISBLANK(Submitted_Date_Time__c)),
+  Participant_Count__c = 0
+)</errorConditionFormula>
+    <errorDisplayField>Submitted_Date_Time__c</errorDisplayField>
+    <errorMessage>An Application cannot be submitted with no Application Participants. Add the people who applied before recording a submission.</errorMessage>
+</ValidationRule>

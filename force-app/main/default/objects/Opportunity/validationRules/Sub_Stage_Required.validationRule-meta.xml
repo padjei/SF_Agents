@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Stage_Required</fullName>
+    <active>true</active>
+    <description>Sub-Stage is required for the new open stages and Closed Won, never for Closed Lost. Legacy stages are excluded because they have no sub-stages mapped. Closed Won and Pending Carrier are stamped by the before-save flow, so this is a backstop.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(StageName)),
+  OR(
+    ISPICKVAL(StageName, "Discovery"),
+    ISPICKVAL(StageName, "Quoted"),
+    ISPICKVAL(StageName, "Application"),
+    ISPICKVAL(StageName, "Pending Carrier"),
+    ISPICKVAL(StageName, "Closed Won")
+  ),
+  ISBLANK(TEXT(Opportunity_Sub_Stage__c))
+)</errorConditionFormula>
+    <errorMessage>Select a Sub-Stage for this Stage. Sub-Stage is not required for Closed Lost.</errorMessage>
+</ValidationRule>

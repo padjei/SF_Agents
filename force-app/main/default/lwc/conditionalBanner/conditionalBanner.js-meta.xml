@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Conditional Banner</masterLabel>
+    <description>Reusable banner for record pages. Configure the message and style, then control when it appears with Lightning App Builder component visibility filters (e.g. show only when Lead Status = Closed).</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="message" type="String" label="Message" required="true"
+                description="The banner text to display. Example: This Lead is closed."/>
+            <property name="bannerTitle" type="String" label="Bold Lead-in (optional)"
+                description="Optional bold text shown before the message, e.g. Heads up:"/>
+            <property name="variant" type="String" label="Style" default="info"
+                datasource="info,warning,error,success"
+                description="Color theme and default icon: info (blue), warning (yellow), error (red), success (green)."/>
+            <property name="iconName" type="String" label="Icon Override (optional)"
+                description="SLDS utility icon name, e.g. utility:warning. Leave blank to use the style's default icon."/>
+            <property name="textAlign" type="String" label="Text Alignment" default="left"
+                datasource="left,center,right"
+                description="Where the message text sits within the banner: left, center, or right."/>
+            <property name="dismissible" type="Boolean" label="Allow users to dismiss" default="false"
+                description="Show a close button so users can hide the banner for the current view."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HH_Opportunities</fullName>
+    <active>true</active>
+    <businessProcess>Keystone Sales Process</businessProcess>
+    <description>For Harris Health Enrollments</description>
+    <label>HH Opportunities</label>
+    <picklistValues>
+        <picklist>ForecastCategoryName</picklist>
+        <values>
+            <fullName>Best Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Partners</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Retention Department English</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retention Support Team</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Harris Health</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Close_Disposition__c</picklist>
+        <values>
+            <fullName>Deceased</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid Contact Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Eligible</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Coverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Test</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Loss_Reason__c</picklist>
+        <values>
+            <fullName>DACA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Coverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Moved out of county</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>US Citizen Income Below 100% FPIL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Income Over 200%</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No FAP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Undocumented</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LPR Under 100%</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No available SEP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined attestation statements</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined to file taxes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dissatisfied with CHC Benefits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Doesn&apos;t want coverage through Marketplace</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Immigration Status (Public Charge)</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No longer wants FAP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Received CHC bills in the past</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refuses to provide dependent&apos;s info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verbally stated &quot;Do not call&quot;</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Won&apos;t give info over phone, refuses to schedule in person appointment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other - Not Listed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dissatisfied with Benefits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused to Complete Medicaid Application</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ACA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medicare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medicaid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spouse</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deceased</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid Contact Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Test</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Terminated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Did Not Effectuate</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>External_Confirmation_Status__c</picklist>
+        <values>
+            <fullName>Not Submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Awaiting Match</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partially Matched</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Confirmed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exception</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manually Confirmed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

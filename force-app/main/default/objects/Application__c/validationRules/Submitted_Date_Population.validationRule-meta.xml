@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submitted_Date_Population</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Outcome_Date__c)),
+  NOT(ISBLANK( Confirmation_Number__c )),
+  ISBLANK(Submitted_Date_Time__c)
+)</errorConditionFormula>
+    <errorDisplayField>Submitted_Date_Time__c</errorDisplayField>
+    <errorMessage>Submitted Date/Time cannot be blank.</errorMessage>
+</ValidationRule>

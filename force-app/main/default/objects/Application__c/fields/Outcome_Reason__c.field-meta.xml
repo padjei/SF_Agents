@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Reason__c</fullName>
+    <description>Why the application ended the way it did. Dependent on Application Outcome so only reasons that make sense for the chosen outcome are offered. Approved and Pending intentionally expose no reasons. THIS DEPENDENCY MATRIX IS A PROPOSAL AND REQUIRES PRODUCT OWNER APPROVAL BEFORE PRODUCTION.</description>
+    <inlineHelpText>Why the application ended this way. The list changes to match the outcome you selected.</inlineHelpText>
+    <label>Outcome Reason</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Application_Outcome__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Customer Withdrew</fullName>
+                <default>false</default>
+                <label>Customer Withdrew</label>
+            </value>
+            <value>
+                <fullName>Unable to Contact</fullName>
+                <default>false</default>
+                <label>Unable to Contact</label>
+            </value>
+            <value>
+                <fullName>Missing Information</fullName>
+                <default>false</default>
+                <label>Missing Information</label>
+            </value>
+            <value>
+                <fullName>Verification Not Completed</fullName>
+                <default>false</default>
+                <label>Verification Not Completed</label>
+            </value>
+            <value>
+                <fullName>Missed Deadline</fullName>
+                <default>false</default>
+                <label>Missed Deadline</label>
+            </value>
+            <value>
+                <fullName>Ineligible</fullName>
+                <default>false</default>
+                <label>Ineligible</label>
+            </value>
+            <value>
+                <fullName>Marketplace Denial</fullName>
+                <default>false</default>
+                <label>Marketplace Denial</label>
+            </value>
+            <value>
+                <fullName>Carrier Denial</fullName>
+                <default>false</default>
+                <label>Carrier Denial</label>
+            </value>
+            <value>
+                <fullName>Submitted Elsewhere</fullName>
+                <default>false</default>
+                <label>Submitted Elsewhere</label>
+            </value>
+            <value>
+                <fullName>Duplicate</fullName>
+                <default>false</default>
+                <label>Duplicate</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Withdrawn</controllingFieldValue>
+            <controllingFieldValue>Cancelled</controllingFieldValue>
+            <valueName>Customer Withdrew</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Withdrawn</controllingFieldValue>
+            <controllingFieldValue>Cancelled</controllingFieldValue>
+            <controllingFieldValue>Expired</controllingFieldValue>
+            <valueName>Unable to Contact</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied</controllingFieldValue>
+            <controllingFieldValue>Partially Approved</controllingFieldValue>
+            <controllingFieldValue>Cancelled</controllingFieldValue>
+            <controllingFieldValue>Expired</controllingFieldValue>
+            <valueName>Missing Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied</controllingFieldValue>
+            <controllingFieldValue>Partially Approved</controllingFieldValue>
+            <controllingFieldValue>Expired</controllingFieldValue>
+            <valueName>Verification Not Completed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cancelled</controllingFieldValue>
+            <controllingFieldValue>Expired</controllingFieldValue>
+            <valueName>Missed Deadline</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied</controllingFieldValue>
+            <controllingFieldValue>Partially Approved</controllingFieldValue>
+            <valueName>Ineligible</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied</controllingFieldValue>
+            <controllingFieldValue>Partially Approved</controllingFieldValue>
+            <valueName>Marketplace Denial</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied</controllingFieldValue>
+            <controllingFieldValue>Partially Approved</controllingFieldValue>
+            <valueName>Carrier Denial</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Withdrawn</controllingFieldValue>
+            <controllingFieldValue>Created in Error</controllingFieldValue>
+            <valueName>Submitted Elsewhere</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied</controllingFieldValue>
+            <controllingFieldValue>Cancelled</controllingFieldValue>
+            <controllingFieldValue>Created in Error</controllingFieldValue>
+            <valueName>Duplicate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Denied</controllingFieldValue>
+            <controllingFieldValue>Partially Approved</controllingFieldValue>
+            <controllingFieldValue>Withdrawn</controllingFieldValue>
+            <controllingFieldValue>Cancelled</controllingFieldValue>
+            <controllingFieldValue>Expired</controllingFieldValue>
+            <controllingFieldValue>Created in Error</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

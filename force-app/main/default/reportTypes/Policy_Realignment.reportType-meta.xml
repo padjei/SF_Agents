@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Policy__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <label>Policy Realignment</label>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>Policy__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Enrollment__c</field><table>Policy__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Enrollment_Match_Method__c</field><table>Policy__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Exception_Reason__c</field><table>Policy__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Migration_Batch_Id__c</field><table>Policy__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Migration_Date_Time__c</field><table>Policy__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Book_of_Business__c</field><table>Policy__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Carrier__c</field><table>Policy__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Effective_Date__c</field><table>Policy__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Policy_Type__c</field><table>Policy__c</table></columns>
+        <masterLabel>Policy</masterLabel>
+    </sections>
+</ReportType>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Application_ID__c</fullName>
+    <description>The identifier the submitting platform returned - HealthSherpa App ID, marketplace application number or carrier reference. Unique, so the same external application cannot be recorded twice. Unique fields permit many nulls, so in-progress Applications are unaffected.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>The identifier the submission platform returned for this application, e.g. the HealthSherpa App ID. Leave blank while the application is still in progress.</inlineHelpText>
+    <label>External Application ID</label>
+    <length>100</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

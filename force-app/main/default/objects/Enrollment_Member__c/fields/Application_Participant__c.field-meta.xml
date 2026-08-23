@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application_Participant__c</fullName>
+    <description>Links a covered individual back to the participant record that applied for them. This is what makes "do not create an Enrollment Member for an applicant who did not receive coverage" enforceable declaratively - without it, a member row and a denied participant for the same Contact cannot be compared in a validation rule.</description>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Application Participant</label>
+    <referenceTo>Application_Participant__c</referenceTo>
+    <relationshipLabel>Enrollment Members</relationshipLabel>
+    <relationshipName>Enrollment_Members</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

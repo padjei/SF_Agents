@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Verification_Outcome_Reason__c</fullName>
+    <description>Why verification landed where it did. Values are not specified in the requirement; these separate a clean verification from the ways it can fail, which is what section 13's verification-outcome reporting needs.</description>
+    <externalId>false</externalId>
+    <label>Verification Outcome Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Verification_Status__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Identity Confirmed</fullName>
+                <default>false</default>
+                <label>Identity Confirmed</label>
+            </value>
+            <value>
+                <fullName>Documentation Provided</fullName>
+                <default>false</default>
+                <label>Documentation Provided</label>
+            </value>
+            <value>
+                <fullName>Unable to Reach Consumer</fullName>
+                <default>false</default>
+                <label>Unable to Reach Consumer</label>
+            </value>
+            <value>
+                <fullName>Documentation Not Provided</fullName>
+                <default>false</default>
+                <label>Documentation Not Provided</label>
+            </value>
+            <value>
+                <fullName>Identity Mismatch</fullName>
+                <default>false</default>
+                <label>Identity Mismatch</label>
+            </value>
+            <value>
+                <fullName>Consumer Declined Verification</fullName>
+                <default>false</default>
+                <label>Consumer Declined Verification</label>
+            </value>
+            <value>
+                <fullName>Leadership Exception</fullName>
+                <default>false</default>
+                <label>Leadership Exception</label>
+            </value>
+            <value>
+                <fullName>Documentation Pending Review</fullName>
+                <default>false</default>
+                <label>Documentation Pending Review</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Verified</controllingFieldValue>
+            <valueName>Identity Confirmed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Verified</controllingFieldValue>
+            <valueName>Documentation Provided</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Documentation Pending Review</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unable to Verify</controllingFieldValue>
+            <valueName>Unable to Reach Consumer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unable to Verify</controllingFieldValue>
+            <valueName>Documentation Not Provided</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unable to Verify</controllingFieldValue>
+            <valueName>Identity Mismatch</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unable to Verify</controllingFieldValue>
+            <valueName>Consumer Declined Verification</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unable to Verify</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Exception Approved</controllingFieldValue>
+            <valueName>Leadership Exception</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Exception Approved</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

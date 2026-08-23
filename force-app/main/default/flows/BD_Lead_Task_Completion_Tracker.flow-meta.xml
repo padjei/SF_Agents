@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_BD_Lead_Lookup</name>
+        <label>Check BD Lead Lookup</label>
+        <locationX>176</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>No BD Lead</defaultConnectorLabel>
+        <rules>
+            <name>Has_BD_Lead</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Business_Development_Lead__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Related_BD_Lead</targetReference>
+            </connector>
+            <label>Has BD Lead</label>
+        </rules>
+    </decisions>
+    <description>Tracks task completion for BD Lead Tasks. When a task linked to a Business Development Lead is marked as Completed, increments the Tasks_Completed__c field on the related BD Lead.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>IncrementedTasksCompleted</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!Get_Related_BD_Lead.Tasks_Completed__c}), 1, {!Get_Related_BD_Lead.Tasks_Completed__c} + 1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>BD Lead Task Completion Tracker {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BD Lead Task Completion Tracker</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Related_BD_Lead</name>
+        <label>Get Related BD Lead</label>
+        <locationX>88</locationX>
+        <locationY>503</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Tasks_Completed</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Business_Development_Lead__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Business_Development_Lead__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Tasks_Completed</name>
+        <label>Update Tasks Completed</label>
+        <locationX>88</locationX>
+        <locationY>611</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Business_Development_Lead__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Tasks_Completed__c</field>
+            <value>
+                <elementReference>IncrementedTasksCompleted</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Business_Development_Lead__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_BD_Lead_Lookup</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Task</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

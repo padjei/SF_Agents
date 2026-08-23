@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Matches_Participant</fullName>
+    <active>true</active>
+    <description>The covered person and the person who applied must be the same person. Catches the mis-wire where a member row points at the right participant but the wrong Contact, which would otherwise silently attribute someone else's coverage.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Application_Participant__c)),
+  Contact__c &lt;&gt; Application_Participant__r.Contact__c
+)</errorConditionFormula>
+    <errorDisplayField>Contact__c</errorDisplayField>
+    <errorMessage>The Contact on this Enrollment Member does not match the Contact on the linked Application Participant.</errorMessage>
+</ValidationRule>

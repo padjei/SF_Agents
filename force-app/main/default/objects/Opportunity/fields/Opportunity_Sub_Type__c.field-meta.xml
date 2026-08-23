@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_Sub_Type__c</fullName>
+    <label>Opportunity Sub-Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Type</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ACA</fullName>
+                <default>false</default>
+                <label>ACA</label>
+            </value>
+            <value>
+                <fullName>MAPD</fullName>
+                <default>false</default>
+                <label>MAPD</label>
+            </value>
+            <value>
+                <fullName>Dual</fullName>
+                <default>false</default>
+                <label>Dual</label>
+            </value>
+            <value>
+                <fullName>Med Supp</fullName>
+                <default>false</default>
+                <label>Med Supp</label>
+            </value>
+            <value>
+                <fullName>PDP</fullName>
+                <default>false</default>
+                <label>PDP</label>
+            </value>
+            <value>
+                <fullName>Dental</fullName>
+                <default>false</default>
+                <label>Dental</label>
+            </value>
+            <value>
+                <fullName>Vision</fullName>
+                <default>false</default>
+                <label>Vision</label>
+            </value>
+            <value>
+                <fullName>Dental &amp; Vision</fullName>
+                <default>false</default>
+                <label>Dental &amp; Vision</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Indemnity Plan</fullName>
+                <default>false</default>
+                <label>Indemnity Plan</label>
+            </value>
+            <value>
+                <fullName>Hospital Indemnity</fullName>
+                <default>false</default>
+                <label>Hospital Indemnity</label>
+            </value>
+            <value>
+                <fullName>Critical Illness</fullName>
+                <default>false</default>
+                <label>Critical Illness</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>ACA</controllingFieldValue>
+            <valueName>ACA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medicare</controllingFieldValue>
+            <valueName>MAPD</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medicare</controllingFieldValue>
+            <valueName>Dual</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medicare</controllingFieldValue>
+            <valueName>Med Supp</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medicare</controllingFieldValue>
+            <valueName>PDP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medicare</controllingFieldValue>
+            <controllingFieldValue>Ancillary</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ancillary</controllingFieldValue>
+            <valueName>Dental</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ancillary</controllingFieldValue>
+            <valueName>Vision</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ancillary</controllingFieldValue>
+            <valueName>Dental &amp; Vision</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ancillary</controllingFieldValue>
+            <valueName>Hospital Indemnity</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ancillary</controllingFieldValue>
+            <valueName>Critical Illness</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Indemnity Plan</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

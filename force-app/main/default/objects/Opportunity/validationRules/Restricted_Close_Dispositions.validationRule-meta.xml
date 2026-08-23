@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restricted_Close_Dispositions</fullName>
+    <active>true</active>
+    <description>Test and Duplicate remove a record from commissions, renewals, KPIs and conversion reporting, so they are limited to holders of the custom permission. Gated on change so existing records stay editable.</description>
+    <errorConditionFormula>AND(
+  OR(
+    ISPICKVAL(Close_Disposition__c, "Test"),
+    ISPICKVAL(Close_Disposition__c, "Duplicate")
+  ),
+  OR(ISNEW(), ISCHANGED(Close_Disposition__c)),
+  NOT($Permission.Close_As_Test_Or_Duplicate)
+)</errorConditionFormula>
+    <errorMessage>Only administrators and approved leaders may close an Opportunity as Test or Duplicate. Choose another Close Disposition or ask an administrator.</errorMessage>
+</ValidationRule>

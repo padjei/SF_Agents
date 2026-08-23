@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Verification_Exception_Restricted</fullName>
+    <active>true</active>
+    <description>Section 2: approving a verification exception waives an identity and eligibility check, so it is limited to holders of the custom permission. Gated on the change so existing records stay editable.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Verification_Status__c, "Exception Approved"),
+  OR(ISNEW(), ISCHANGED(Verification_Status__c)),
+  NOT($Permission.Approve_Verification_Exception)
+)</errorConditionFormula>
+    <errorMessage>Only authorized users may approve a verification exception.</errorMessage>
+</ValidationRule>

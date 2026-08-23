@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Intake Lead Attribution</label>
+    <description>Read/edit access to Intake-to-Lead attribution fields and Intake link fields.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <fieldPermissions><field>Lead.Original_Intake__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Latest_Intake__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Attribution_Intake__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Intake_Count__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Intake__c.Lead_Link_Action__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Intake__c.Lead_Match_Confidence__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+</PermissionSet>

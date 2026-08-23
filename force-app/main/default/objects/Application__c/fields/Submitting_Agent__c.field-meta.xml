@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submitting_Agent__c</fullName>
+    <description>The user who submitted the application. Required once Submitted Date/Time is populated. Distinct from Owner: the owner is who works the record now, the submitting agent is who actually filed it and does not change afterwards.</description>
+    <inlineHelpText>The agent who submitted this application. Set automatically to the current user on manual submission.</inlineHelpText>
+    <label>Submitting Agent</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Submitted Applications</relationshipLabel>
+    <relationshipName>Submitted_Applications</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Notes_Required_For_Other</fullName>
+    <active>true</active>
+    <description>Other explains nothing on its own, so it has to be written out. Applies to whichever field was set to Other - the reason or the submission source.</description>
+    <errorConditionFormula>AND(
+  OR(
+    ISPICKVAL(Outcome_Reason__c, "Other"),
+    ISPICKVAL(Submission_Source__c, "Other")
+  ),
+  ISBLANK(Outcome_Notes__c)
+)</errorConditionFormula>
+    <errorDisplayField>Outcome_Notes__c</errorDisplayField>
+    <errorMessage>Outcome Notes are required when Outcome Reason or Submission Source is Other. Do not include Social Security numbers, financial, medical or immigration details.</errorMessage>
+</ValidationRule>

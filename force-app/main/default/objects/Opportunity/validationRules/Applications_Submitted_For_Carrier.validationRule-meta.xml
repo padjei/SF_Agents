@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applications_Submitted_For_Carrier</fullName>
+    <active>true</active>
+    <description>Section 8: every Application must be submitted before Pending Carrier. The after-save flow sets flag and stage in one update so the automatic advance passes; this stops a manual jump. Gated on the transition.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(StageName)),
+  ISPICKVAL(StageName, "Pending Carrier"),
+  NOT(All_Required_Applications_Submitted__c)
+)</errorConditionFormula>
+    <errorMessage>Every Application on this Opportunity must be submitted before it can move to Pending Carrier.</errorMessage>
+</ValidationRule>

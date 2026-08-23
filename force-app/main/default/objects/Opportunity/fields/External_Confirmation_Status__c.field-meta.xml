@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Confirmation_Status__c</fullName>
+    <description>Value set defined by requirement section 9. Replaces the placeholder set used when the field was first created for the stage framework.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Where this Opportunity stands against the external enrolment record (Sunfire, HealthSherpa, carrier feed). Maintained by the export matching process.</inlineHelpText>
+    <label>External Confirmation Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Submitted</fullName>
+                <default>true</default>
+                <label>Not Submitted</label>
+            </value>
+            <value>
+                <fullName>Awaiting Match</fullName>
+                <default>false</default>
+                <label>Awaiting Match</label>
+            </value>
+            <value>
+                <fullName>Partially Matched</fullName>
+                <default>false</default>
+                <label>Partially Matched</label>
+            </value>
+            <value>
+                <fullName>Confirmed</fullName>
+                <default>false</default>
+                <label>Confirmed</label>
+            </value>
+            <value>
+                <fullName>Exception</fullName>
+                <default>false</default>
+                <label>Exception</label>
+            </value>
+            <value>
+                <fullName>Manually Confirmed</fullName>
+                <default>false</default>
+                <label>Manually Confirmed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

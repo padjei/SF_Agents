@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Medicare</fullName>
+        <default>false</default>
+        <label>Medicare</label>
+    </standardValue>
+    <standardValue>
+        <fullName>ACA</fullName>
+        <default>false</default>
+        <label>ACA</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Ancillary</fullName>
+        <default>false</default>
+        <label>Ancillary</label>
+    </standardValue>
+</StandardValueSet>

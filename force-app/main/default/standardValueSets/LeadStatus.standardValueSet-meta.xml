@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>New</fullName>
+        <default>true</default>
+        <label>New</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Contact Attempted</fullName>
+        <default>false</default>
+        <label>Contact Attempted</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Exhausted</fullName>
+        <default>false</default>
+        <label>Exhausted</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Converted</fullName>
+        <default>false</default>
+        <label>Converted</label>
+        <converted>true</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Closed</fullName>
+        <default>false</default>
+        <label>Closed</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>In Progress</fullName>
+        <default>false</default>
+        <label>In Progress</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Disqualified</fullName>
+        <default>false</default>
+        <label>Disqualified</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Qualified</fullName>
+        <default>false</default>
+        <label>Qualified</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Disengaged</fullName>
+        <default>false</default>
+        <label>Disengaged</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Follow Up</fullName>
+        <default>false</default>
+        <label>Follow Up</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Item Created</fullName>
+        <default>false</default>
+        <label>Item Created</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>No documents</fullName>
+        <default>false</default>
+        <label>No documents</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Doesn't answer the calls</fullName>
+        <default>false</default>
+        <label>Doesn't answer the calls</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Prospect</fullName>
+        <default>false</default>
+        <label>Prospect</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Already has health plan and don't need help</fullName>
+        <default>false</default>
+        <label>Already has health plan and don't need help</label>
+        <converted>false</converted>
+    </standardValue>
+</StandardValueSet>

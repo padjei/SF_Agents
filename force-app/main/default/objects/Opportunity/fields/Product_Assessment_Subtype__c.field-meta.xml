@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Assessment_Subtype__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <externalId>false</externalId>
+    <inlineHelpText>The catalogue product being evaluated, within the selected Product Assessment Type. Points at an existing active Product - the assessment never creates one.</inlineHelpText>
+    <label>Product Assessment Subtype</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Choose a product whose family matches the Product Assessment Type.</errorMessage>
+        <filterItems>
+            <field>Product2.Family</field>
+            <operation>equals</operation>
+            <valueField>$Source.Product_Assessment_Type__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Product2.IsActive</field>
+            <operation>equals</operation>
+            <value>true</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Product2</referenceTo>
+    <relationshipLabel>Assessed Opportunities</relationshipLabel>
+    <relationshipName>Assessed_Opportunities</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

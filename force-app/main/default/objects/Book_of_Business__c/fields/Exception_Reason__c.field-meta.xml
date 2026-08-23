@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exception_Reason__c</fullName>
+    <label>Exception Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No Contact Match</fullName>
+                <default>false</default>
+                <label>No Contact Match</label>
+            </value>
+            <value>
+                <fullName>No Account Enrollment</fullName>
+                <default>false</default>
+                <label>No Account Enrollment</label>
+            </value>
+            <value>
+                <fullName>Ambiguous Year</fullName>
+                <default>false</default>
+                <label>Ambiguous Year</label>
+            </value>
+            <value>
+                <fullName>No Year Match</fullName>
+                <default>false</default>
+                <label>No Year Match</label>
+            </value>
+            <value>
+                <fullName>No Member Identity</fullName>
+                <default>false</default>
+                <label>No Member Identity</label>
+            </value>
+            <value>
+                <fullName>Ambiguous Contact</fullName>
+                <default>false</default>
+                <label>Ambiguous Contact</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

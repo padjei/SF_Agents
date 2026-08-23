@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manual_Confirmation_Approved_By__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Who authorised confirming this Opportunity without an export match.</description>
+    <externalId>false</externalId>
+    <label>Manual Confirmation Approved By</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Manually Confirmed Opportunities</relationshipLabel>
+    <relationshipName>Manually_Confirmed_Opportunities</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

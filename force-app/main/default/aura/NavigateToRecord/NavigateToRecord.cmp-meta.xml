@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AuraDefinitionBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>Console-aware navigate-to-record local action for Screen Flows. Uses the Workspace API (openTab) when running in a console app (including the utility bar) and falls back to standard navigation elsewhere.</description>
+</AuraDefinitionBundle>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Coverage_Year_Matches</fullName>
+    <active>true</active>
+    <description>A year-specific plan cannot be sold into a different coverage year. Both sides must be populated to fire: a blank product year means the plan is not year-specific, and Opportunity.Coverage_Year__c is not stamped everywhere yet.</description>
+    <errorConditionFormula>AND(
+  ISNEW(),
+  ISPICKVAL(Line_Status__c, "Active"),
+  NOT(ISBLANK(Product2.Coverage_Year__c)),
+  NOT(ISBLANK(Opportunity.Coverage_Year__c)),
+  Product2.Coverage_Year__c &lt;&gt; Opportunity.Coverage_Year__c
+)</errorConditionFormula>
+    <errorDisplayField>Product2Id</errorDisplayField>
+    <errorMessage>This plan is sold for a different coverage year than the Opportunity. Choose a plan for the Opportunity's coverage year.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,41 @@
+:host {
+    display: block;
+    margin-bottom: var(--slds-c-card-spacing-block-end, 0.75rem);
+}
+
+.banner {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Icon + text move together as one group and align as a unit. */
+.banner-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.banner-align_left {
+    justify-content: flex-start;
+}
+
+.banner-align_center {
+    justify-content: center;
+}
+
+.banner-align_right {
+    justify-content: flex-end;
+}
+
+.banner-text {
+    margin: 0;
+}
+
+/* Keep the dismiss button pinned to the far right regardless of alignment. */
+.banner-dismiss {
+    flex: 0 0 auto;
+    margin-left: 0.5rem;
+}

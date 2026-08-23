@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prior_Year_Opportunity__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The same household's Opportunity for the previous coverage year. Makes renewal reporting and year-over-year retention traceable.</description>
+    <externalId>false</externalId>
+    <label>Prior Year Opportunity</label>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipLabel>Following Year Opportunities</relationshipLabel>
+    <relationshipName>Following_Year_Opportunities</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

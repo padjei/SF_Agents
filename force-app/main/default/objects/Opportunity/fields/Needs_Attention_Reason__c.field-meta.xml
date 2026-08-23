@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Needs_Attention_Reason__c</fullName>
+    <description>The single most urgent reason, not a list - an Opportunity failing several checks should surface the one that blocks it soonest. Order: export exception, overdue action, outstanding Application, unresolved verification.</description>
+    <externalId>false</externalId>
+    <formula>IF(IsClosed, "",
+IF(ISPICKVAL(External_Confirmation_Status__c, "Exception"), "Export match exception",
+IF(AND(NOT(ISBLANK(Next_Action_Date_Time__c)), Next_Action_Date_Time__c &lt; NOW()), "Next action overdue",
+IF(Applications_Requiring_Action__c &gt; 0, "Application outstanding",
+IF(ISPICKVAL(Verification_Status__c, "Unable to Verify"), "Verification unresolved",
+"")))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Needs Attention Reason</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

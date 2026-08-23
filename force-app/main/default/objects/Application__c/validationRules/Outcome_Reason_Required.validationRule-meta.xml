@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Reason_Required</fullName>
+    <active>true</active>
+    <description>Unsuccessful outcomes must say why. Approved and Partially Approved deliberately require no reason - the detail for those lives on the participants.</description>
+    <errorConditionFormula>AND(
+  OR(
+    ISPICKVAL(Application_Outcome__c, "Denied"),
+    ISPICKVAL(Application_Outcome__c, "Withdrawn"),
+    ISPICKVAL(Application_Outcome__c, "Cancelled"),
+    ISPICKVAL(Application_Outcome__c, "Expired"),
+    ISPICKVAL(Application_Outcome__c, "Created in Error")
+  ),
+  ISPICKVAL(Outcome_Reason__c, "")
+)</errorConditionFormula>
+    <errorDisplayField>Outcome_Reason__c</errorDisplayField>
+    <errorMessage>This outcome needs an Outcome Reason. Choose the reason that best describes why the application did not succeed.</errorMessage>
+</ValidationRule>

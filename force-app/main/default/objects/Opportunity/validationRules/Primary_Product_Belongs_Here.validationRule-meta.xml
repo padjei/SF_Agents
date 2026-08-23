@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Primary_Product_Belongs_Here</fullName>
+    <active>true</active>
+    <description>OpportunityLineItem is not a filterable lookup target, so this cannot be a lookup filter. Ungated: a primary pointing at another Opportunity's line is wrong on every save, not only the one that set it.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Primary_Opportunity_Product__c)),
+  Primary_Opportunity_Product__r.OpportunityId &lt;&gt; Id
+)</errorConditionFormula>
+    <errorMessage>The Primary Opportunity Product must be a line on this Opportunity.</errorMessage>
+</ValidationRule>

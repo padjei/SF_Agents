@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Overwrite_After_Confirmation</fullName>
+    <active>true</active>
+    <description>Section 9: once the integration has confirmed an Opportunity, agents cannot rewrite what it established. Holders of the manual confirmation permission still can, so genuine corrections remain possible.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(PRIORVALUE(External_Confirmation_Status__c), "Confirmed"),
+  OR(
+    ISCHANGED(Confirmation_Number__c),
+    ISCHANGED(Confirmation_Source__c),
+    ISCHANGED(Sunfire_Export__c),
+    ISCHANGED(HS_Export_Data__c),
+    ISCHANGED(Application_Confirmed_Date_Time__c)
+  ),
+  NOT($Permission.Manually_Confirm_Enrollment)
+)</errorConditionFormula>
+    <errorMessage>This Opportunity was confirmed by the carrier export. Its confirmation details cannot be changed by hand.</errorMessage>
+</ValidationRule>

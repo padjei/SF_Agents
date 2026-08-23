@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requested_Effective_Date__c</fullName>
+    <description>The coverage start date requested at submission. This is the request, not the issued date - the effectuated date lives on Enrollment. Must fall within the related Opportunity's coverage year.</description>
+    <inlineHelpText>Coverage start date being requested. The date actually issued is recorded on the Enrollment, not here.</inlineHelpText>
+    <label>Requested Effective Date</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Date</type>
+</CustomField>

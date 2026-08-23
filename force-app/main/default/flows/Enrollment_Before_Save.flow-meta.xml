@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <assignments>
+        <name>Stamp_Relationships</name>
+        <label>Stamp Opportunity and Product</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Opportunity__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Application.Opportunity__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Product__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Opportunity_Product.Product2Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Stamp_Key</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Stamp_Key</name>
+        <label>Stamp identity key</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Enrollment_Key__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>f_EnrollmentKey</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Runs only on Enrollments that have an Application, so the legacy population is untouched. Does two things. First it stamps Opportunity and Product from the Application every save, which makes the Opportunity-through-Enrollment chain correct by construction rather than policed by validation - the same approach Application Product Category takes. Second it stamps Enrollment_Key__c, a unique composite of the attributes that decide coverage identity, so rerunning the creation automation cannot create a second Enrollment for coverage that already exists.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>f_EnrollmentKey</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Application__c} &amp; &quot;|&quot;
+&amp; IF(ISBLANK({!$Record.Product__c}), &quot;NOPROD&quot;, {!$Record.Product__c}) &amp; &quot;|&quot;
+&amp; IF(ISBLANK({!$Record.Carrier__c}), &quot;NOCARRIER&quot;, {!$Record.Carrier__c}) &amp; &quot;|&quot;
+&amp; IF(ISBLANK({!$Record.Policy_Identifier__c}), &quot;NOPOLICY&quot;, {!$Record.Policy_Identifier__c}) &amp; &quot;|&quot;
+&amp; IF(ISBLANK({!$Record.Plan_Identifier__c}), &quot;NOPLAN&quot;, {!$Record.Plan_Identifier__c}) &amp; &quot;|&quot;
+&amp; IF(ISBLANK({!$Record.Enroll_Effective_Date__c}), &quot;NODATE&quot;, TEXT({!$Record.Enroll_Effective_Date__c}))</expression>
+    </formulas>
+    <interviewLabel>Enrollment - Before Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Enrollment - Before Save</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Application</name>
+        <label>Get Application</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Opportunity_Product</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Application__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Application__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Opportunity__c</queriedFields>
+        <queriedFields>Opportunity_Product__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Opportunity_Product</name>
+        <label>Get Opportunity Product</label>
+        <description>The Application is 1:1 with an Opportunity Product, so the product this Enrollment issues coverage for is whatever that line item sells. Reading it here rather than storing it on Application keeps a single source of truth.</description>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Stamp_Relationships</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Application.Opportunity_Product__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>OpportunityLineItem</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Product2Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Application</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Application__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Enrollment__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>10</triggerOrder>
+</Flow>

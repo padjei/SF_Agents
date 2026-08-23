@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Interaction_Key__c</fullName>
+    <label>Interaction Key</label>
+    <type>Text</type>
+    <formula>IF(NOT(ISBLANK(Five9__Five9SessionId__c)), Five9__Five9SessionId__c, CASESAFEID(Id))</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <description>Dedup key for Lead communication metrics. Uses the Five9 session id when present, so transferred call legs and duplicate CTI-retry activities that share a session collapse to a single interaction; falls back to the Task Id for manually logged / non-Five9 calls so each still counts once. Consumed by the DLRS COUNT_DISTINCT rollups on Lead.</description>
+    <inlineHelpText>System field: unique key used to de-duplicate call activities in Lead communication metrics.</inlineHelpText>
+</CustomField>

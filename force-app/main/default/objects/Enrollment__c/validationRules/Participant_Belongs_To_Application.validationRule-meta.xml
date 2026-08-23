@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Participant_Belongs_To_Application</fullName>
+    <active>true</active>
+    <description>Stops an Enrollment being attributed to a participant from an unrelated Application. Opportunity and Product need no equivalent rule - the before-save flow stamps both from the Application on every save, so they cannot drift.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Application_Participant__c)),
+  NOT(ISBLANK(Application__c)),
+  Application_Participant__r.Application__c &lt;&gt; Application__c
+)</errorConditionFormula>
+    <errorDisplayField>Application_Participant__c</errorDisplayField>
+    <errorMessage>This participant belongs to a different Application. An Enrollment can only reference a participant from its own Application.</errorMessage>
+</ValidationRule>

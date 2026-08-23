@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Availability_Dates_In_Order</fullName>
+    <active>true</active>
+    <description>An availability window that closes before it opens would make the plan permanently unsellable while still looking active.</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Available_From__c)),
+  NOT(ISBLANK(Available_To__c)),
+  Available_To__c &lt; Available_From__c
+)</errorConditionFormula>
+    <errorDisplayField>Available_To__c</errorDisplayField>
+    <errorMessage>Available To cannot be earlier than Available From.</errorMessage>
+</ValidationRule>

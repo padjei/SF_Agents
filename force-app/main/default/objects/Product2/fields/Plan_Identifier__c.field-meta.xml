@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Plan_Identifier__c</fullName>
+    <description>The carrier or marketplace identifier for this plan - HIOS ID for ACA, contract/plan ID for Medicare. Deliberately named to match Enrollment.Plan_Identifier__c and the HS export's plan_hios_id__c so the catalogue, the issued coverage and the integration all use one vocabulary. The standard ExternalId field is left alone for other uses.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Carrier or marketplace plan identifier, e.g. the HIOS ID for an ACA plan or the contract ID for a Medicare plan.</inlineHelpText>
+    <label>Plan Identifier</label>
+    <length>50</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

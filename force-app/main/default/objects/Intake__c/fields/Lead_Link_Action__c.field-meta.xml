@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Link_Action__c</fullName>
+    <label>Lead Link Action</label>
+    <type>Picklist</type>
+    <required>false</required>
+    <description>Outcome of the Intake dedupe/linking process, stamped by Intake After Save.</description>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Created Lead</fullName><default>false</default><label>Created Lead</label></value>
+            <value><fullName>Attached to Open Lead</fullName><default>false</default><label>Attached to Open Lead</label></value>
+            <value><fullName>Attached to Opportunity</fullName><default>false</default><label>Attached to Opportunity</label></value>
+            <value><fullName>Other</fullName><default>false</default><label>Other</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

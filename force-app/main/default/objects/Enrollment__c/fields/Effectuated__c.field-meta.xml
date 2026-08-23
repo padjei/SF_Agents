@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Effectuated__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Coverage has been effectuated - the first premium was paid and the policy is in force. Defaults to false and cannot be set true on insert (see Effectuation_Not_On_Create), which is what keeps "applied for", "issued" and "effectuated" three distinct states rather than one.</description>
+    <label>Effectuated</label>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

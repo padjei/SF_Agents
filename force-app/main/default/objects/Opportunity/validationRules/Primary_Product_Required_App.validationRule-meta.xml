@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Primary_Product_Required_App</fullName>
+    <active>true</active>
+    <description>From Application onward one line has to be nominated as the plan being applied for. That the line belongs to this Opportunity is enforced by the field's own lookup filter rather than repeated here.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(StageName)),
+  OR(
+    ISPICKVAL(StageName, "Application"),
+    ISPICKVAL(StageName, "Pending Carrier"),
+    ISPICKVAL(StageName, "Closed Won")
+  ),
+  ISBLANK(Primary_Opportunity_Product__c)
+)</errorConditionFormula>
+    <errorMessage>Select the Primary Opportunity Product before moving to Application.</errorMessage>
+</ValidationRule>

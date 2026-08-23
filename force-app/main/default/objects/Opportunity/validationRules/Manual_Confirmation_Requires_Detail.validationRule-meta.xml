@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manual_Confirmation_Requires_Detail</fullName>
+    <active>true</active>
+    <description>Section 9: manual confirmation asserts an enrolment the export has not evidenced, so it must record who authorised it and why.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(External_Confirmation_Status__c, "Manually Confirmed"),
+  OR(
+    ISBLANK(Manual_Confirmation_Reason__c),
+    ISBLANK(Manual_Confirmation_Approved_By__c)
+  )
+)</errorConditionFormula>
+    <errorMessage>Manual confirmation requires both a Manual Confirmation Reason and a Manual Confirmation Approved By.</errorMessage>
+</ValidationRule>

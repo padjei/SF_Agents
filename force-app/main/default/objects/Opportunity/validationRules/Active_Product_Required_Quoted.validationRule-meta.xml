@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Product_Required_Quoted</fullName>
+    <active>true</active>
+    <description>Discovery may carry no products; from Quoted onward at least one active line is required. Gated on the stage transition so legacy records and the three family roll-ups being momentarily stale cannot block unrelated edits.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(StageName)),
+  OR(
+    ISPICKVAL(StageName, "Quoted"),
+    ISPICKVAL(StageName, "Application"),
+    ISPICKVAL(StageName, "Pending Carrier"),
+    ISPICKVAL(StageName, "Closed Won")
+  ),
+  (Active_ACA_Product_Count__c + Active_Medicare_Product_Count__c + Active_Ancillary_Product_Count__c) = 0
+)</errorConditionFormula>
+    <errorMessage>Add at least one active Opportunity Product before moving past Discovery.</errorMessage>
+</ValidationRule>

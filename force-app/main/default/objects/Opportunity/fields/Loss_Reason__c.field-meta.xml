@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loss_Reason__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>The specific reason this Opportunity closed. Available values depend on the Close Disposition.</inlineHelpText>
+    <label>Close Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Close_Disposition__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>DACA</fullName>
+                <default>false</default>
+                <label>DACA</label>
+            </value>
+            <value>
+                <fullName>Other Coverage</fullName>
+                <default>false</default>
+                <label>Other Coverage</label>
+            </value>
+            <value>
+                <fullName>Moved out of county</fullName>
+                <default>false</default>
+                <label>Moved out of county</label>
+            </value>
+            <value>
+                <fullName>US Citizen Income Below 100% FPIL</fullName>
+                <default>false</default>
+                <label>US Citizen Income Below 100% FPIL</label>
+            </value>
+            <value>
+                <fullName>Income Over 200%</fullName>
+                <default>false</default>
+                <label>Income Over 200%</label>
+            </value>
+            <value>
+                <fullName>No FAP</fullName>
+                <default>false</default>
+                <label>No FAP</label>
+            </value>
+            <value>
+                <fullName>Undocumented</fullName>
+                <default>false</default>
+                <label>Undocumented</label>
+            </value>
+            <value>
+                <fullName>LPR Under 100%</fullName>
+                <default>false</default>
+                <label>LPR Under 100%</label>
+            </value>
+            <value>
+                <fullName>No available SEP</fullName>
+                <default>false</default>
+                <label>No available SEP</label>
+            </value>
+            <value>
+                <fullName>Declined attestation statements</fullName>
+                <default>false</default>
+                <label>Declined attestation statements</label>
+            </value>
+            <value>
+                <fullName>Declined to file taxes</fullName>
+                <default>false</default>
+                <label>Declined to file taxes</label>
+            </value>
+            <value>
+                <fullName>Dissatisfied with CHC Benefits</fullName>
+                <default>false</default>
+                <label>Dissatisfied with CHC Benefits</label>
+            </value>
+            <value>
+                <fullName>Doesn&apos;t want coverage through Marketplace</fullName>
+                <default>false</default>
+                <label>Doesn&apos;t want coverage through Marketplace</label>
+            </value>
+            <value>
+                <fullName>Immigration Status (Public Charge)</fullName>
+                <default>false</default>
+                <label>Immigration Status (Public Charge)</label>
+            </value>
+            <value>
+                <fullName>No longer wants FAP</fullName>
+                <default>false</default>
+                <label>No longer wants FAP</label>
+            </value>
+            <value>
+                <fullName>Received CHC bills in the past</fullName>
+                <default>false</default>
+                <label>Received CHC bills in the past</label>
+            </value>
+            <value>
+                <fullName>Refuses to provide dependent&apos;s info</fullName>
+                <default>false</default>
+                <label>Refuses to provide dependent&apos;s info</label>
+            </value>
+            <value>
+                <fullName>Tax Issues</fullName>
+                <default>false</default>
+                <label>Tax Issues</label>
+            </value>
+            <value>
+                <fullName>Verbally stated &quot;Do not call&quot;</fullName>
+                <default>false</default>
+                <label>Verbally stated &quot;Do not call&quot;</label>
+            </value>
+            <value>
+                <fullName>Won&apos;t give info over phone, refuses to schedule in person appointment</fullName>
+                <default>false</default>
+                <label>Won&apos;t give info over phone, refuses to schedule in person appointment</label>
+            </value>
+            <value>
+                <fullName>Other - Not Listed</fullName>
+                <default>false</default>
+                <label>Other - Not Listed</label>
+            </value>
+            <value>
+                <fullName>Dissatisfied with Benefits</fullName>
+                <default>false</default>
+                <label>Dissatisfied with Benefits</label>
+            </value>
+            <value>
+                <fullName>Refused to Complete Medicaid Application</fullName>
+                <default>false</default>
+                <label>Refused to Complete Medicaid Application</label>
+            </value>
+            <value>
+                <fullName>ACA</fullName>
+                <default>false</default>
+                <label>ACA</label>
+            </value>
+            <value>
+                <fullName>Medicare</fullName>
+                <default>false</default>
+                <label>Medicare</label>
+            </value>
+            <value>
+                <fullName>Medicaid</fullName>
+                <default>false</default>
+                <label>Medicaid</label>
+            </value>
+            <value>
+                <fullName>Spouse</fullName>
+                <default>false</default>
+                <label>Spouse</label>
+            </value>
+            <value>
+                <fullName>Employer</fullName>
+                <default>false</default>
+                <label>Employer</label>
+            </value>
+            <value>
+                <fullName>Deceased</fullName>
+                <default>false</default>
+                <label>Deceased</label>
+            </value>
+            <value>
+                <fullName>Invalid Contact Info</fullName>
+                <default>false</default>
+                <label>Invalid Contact Info</label>
+            </value>
+            <value>
+                <fullName>Test</fullName>
+                <default>false</default>
+                <label>Test</label>
+            </value>
+            <value>
+                <fullName>Duplicate</fullName>
+                <default>false</default>
+                <label>Duplicate</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other (legacy)</label>
+            </value>
+            <value>
+                <fullName>Terminated</fullName>
+                <default>false</default>
+                <label>Terminated (legacy)</label>
+            </value>
+            <value>
+                <fullName>Did Not Effectuate</fullName>
+                <default>false</default>
+                <label>Did Not Effectuate (legacy)</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Not Eligible</controllingFieldValue>
+            <valueName>DACA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Eligible</controllingFieldValue>
+            <valueName>Other Coverage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Eligible</controllingFieldValue>
+            <valueName>Moved out of county</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Eligible</controllingFieldValue>
+            <valueName>US Citizen Income Below 100% FPIL</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Eligible</controllingFieldValue>
+            <valueName>Income Over 200%</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Eligible</controllingFieldValue>
+            <valueName>No FAP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Eligible</controllingFieldValue>
+            <valueName>Undocumented</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Eligible</controllingFieldValue>
+            <valueName>LPR Under 100%</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Eligible</controllingFieldValue>
+            <valueName>No available SEP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Declined attestation statements</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Declined to file taxes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Dissatisfied with CHC Benefits</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Doesn&apos;t want coverage through Marketplace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Immigration Status (Public Charge)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>No longer wants FAP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Received CHC bills in the past</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Refuses to provide dependent&apos;s info</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Tax Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Verbally stated &quot;Do not call&quot;</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Won&apos;t give info over phone, refuses to schedule in person appointment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Dissatisfied with Benefits</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <valueName>Refused to Complete Medicaid Application</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refused</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Other - Not Listed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Coverage</controllingFieldValue>
+            <valueName>ACA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Coverage</controllingFieldValue>
+            <valueName>Medicare</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Coverage</controllingFieldValue>
+            <valueName>Medicaid</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Coverage</controllingFieldValue>
+            <valueName>Spouse</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other Coverage</controllingFieldValue>
+            <valueName>Employer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deceased</controllingFieldValue>
+            <valueName>Deceased</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Invalid Contact Info</controllingFieldValue>
+            <valueName>Invalid Contact Info</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Test</controllingFieldValue>
+            <valueName>Test</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Duplicate</controllingFieldValue>
+            <valueName>Duplicate</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

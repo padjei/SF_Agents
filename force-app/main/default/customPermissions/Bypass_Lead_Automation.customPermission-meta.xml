@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Bypass Lead Automation</label>
+    <description>Granted only to the migration runner. Custom Lead flows and the custom Lead trigger skip when the running user holds this permission, so bulk migration fires no side-effect automation. DLRS still runs; Five9/Mailchimp suppressed via package config.</description>
+</CustomPermission>

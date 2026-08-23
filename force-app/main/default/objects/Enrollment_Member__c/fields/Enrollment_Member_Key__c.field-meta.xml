@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enrollment_Member_Key__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Enrollment Id and Contact Id, stamped on save and unique. One person appears at most once on a given Enrollment, so rerunning the member-creation automation cannot duplicate covered individuals. Enforced by the database rather than by the automation checking first, so concurrent runs cannot both slip through.</description>
+    <externalId>true</externalId>
+    <label>Enrollment Member Key</label>
+    <length>50</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

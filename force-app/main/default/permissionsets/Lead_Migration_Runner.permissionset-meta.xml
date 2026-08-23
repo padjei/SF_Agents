@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Lead Migration Runner</label>
+    <description>Assign to the migration runner. Grants Bypass Lead Automation and edit access to Lead migration control fields.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <customPermissions><enabled>true</enabled><name>Bypass_Lead_Automation</name></customPermissions>
+    <!-- NOTE: re-labeling already-converted Leads requires the "Modify All Data" system permission,
+         which cannot be granted here (it pulls in ~40 dependencies). The migration runner must be a
+         System Administrator (Modify All Data via profile). This permset layers bypass + control-field
+         access + Lead/Account/Contact/Opportunity object perms on top of that admin. -->
+
+    <objectPermissions><object>Lead</object><allowRead>true</allowRead><allowCreate>true</allowCreate><allowEdit>true</allowEdit><allowDelete>true</allowDelete><viewAllRecords>true</viewAllRecords><modifyAllRecords>true</modifyAllRecords></objectPermissions>
+    <objectPermissions><object>Account</object><allowRead>true</allowRead><allowCreate>true</allowCreate><allowEdit>true</allowEdit><allowDelete>false</allowDelete><viewAllRecords>false</viewAllRecords><modifyAllRecords>false</modifyAllRecords></objectPermissions>
+    <objectPermissions><object>Contact</object><allowRead>true</allowRead><allowCreate>true</allowCreate><allowEdit>true</allowEdit><allowDelete>false</allowDelete><viewAllRecords>false</viewAllRecords><modifyAllRecords>false</modifyAllRecords></objectPermissions>
+    <objectPermissions><object>Opportunity</object><allowRead>true</allowRead><allowCreate>true</allowCreate><allowEdit>true</allowEdit><allowDelete>false</allowDelete><viewAllRecords>false</viewAllRecords><modifyAllRecords>false</modifyAllRecords></objectPermissions>
+    <fieldPermissions><field>Lead.Closed_Reason__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Closed_Date_Time__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Legacy_Lead_Status__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Original_Closure_Value__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Migration_Batch_Id__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Migration_Date_Time__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Transformation_Result__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Exception_Reason__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+    <fieldPermissions><field>Lead.Reconciliation_Status__c</field><readable>true</readable><editable>true</editable></fieldPermissions>
+</PermissionSet>

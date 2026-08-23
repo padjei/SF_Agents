@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manual_Confirmation_Restricted</fullName>
+    <active>true</active>
+    <description>Section 9: manual confirmation is limited to holders of the custom permission. Gated on the change so existing manually confirmed records stay editable.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(External_Confirmation_Status__c, "Manually Confirmed"),
+  OR(ISNEW(), ISCHANGED(External_Confirmation_Status__c)),
+  NOT($Permission.Manually_Confirm_Enrollment)
+)</errorConditionFormula>
+    <errorMessage>Only authorized users may set External Confirmation Status to Manually Confirmed.</errorMessage>
+</ValidationRule>

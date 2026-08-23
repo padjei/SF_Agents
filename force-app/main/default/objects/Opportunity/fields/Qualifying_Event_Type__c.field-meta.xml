@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Qualifying_Event_Type__c</fullName>
+    <description>The life event opening a special enrollment period. Required in practice whenever Enrollment Period is SEP.</description>
+    <externalId>false</externalId>
+    <label>Qualifying Event Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Loss of Coverage</fullName>
+                <default>false</default>
+                <label>Loss of Coverage</label>
+            </value>
+            <value>
+                <fullName>Loss of Medicaid or CHIP</fullName>
+                <default>false</default>
+                <label>Loss of Medicaid or CHIP</label>
+            </value>
+            <value>
+                <fullName>Employer Coverage Ended</fullName>
+                <default>false</default>
+                <label>Employer Coverage Ended</label>
+            </value>
+            <value>
+                <fullName>Marriage</fullName>
+                <default>false</default>
+                <label>Marriage</label>
+            </value>
+            <value>
+                <fullName>Divorce or Legal Separation</fullName>
+                <default>false</default>
+                <label>Divorce or Legal Separation</label>
+            </value>
+            <value>
+                <fullName>Birth or Adoption</fullName>
+                <default>false</default>
+                <label>Birth or Adoption</label>
+            </value>
+            <value>
+                <fullName>Death in Household</fullName>
+                <default>false</default>
+                <label>Death in Household</label>
+            </value>
+            <value>
+                <fullName>Permanent Move</fullName>
+                <default>false</default>
+                <label>Permanent Move</label>
+            </value>
+            <value>
+                <fullName>Income Change</fullName>
+                <default>false</default>
+                <label>Income Change</label>
+            </value>
+            <value>
+                <fullName>Turning 65</fullName>
+                <default>false</default>
+                <label>Turning 65</label>
+            </value>
+            <value>
+                <fullName>Citizenship or Immigration Status Change</fullName>
+                <default>false</default>
+                <label>Citizenship or Immigration Status Change</label>
+            </value>
+            <value>
+                <fullName>Release from Incarceration</fullName>
+                <default>false</default>
+                <label>Release from Incarceration</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

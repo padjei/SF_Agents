@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Family_Compatibility</fullName>
+    <active>true</active>
+    <description>ACA and Medicare cannot both be actively pursued on one Opportunity. Ancillary is absent by design - confirmed 17 Aug 2026 that it may accompany either family. Counts exclude Superseded and Not Pursued lines so a legitimate switch is not blocked.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Line_Status__c, "Active"),
+  OR(
+    AND(
+      ISPICKVAL(Product_Family__c, "ACA"),
+      Opportunity.Active_Medicare_Product_Count__c &gt; 0
+    ),
+    AND(
+      ISPICKVAL(Product_Family__c, "Medicare"),
+      Opportunity.Active_ACA_Product_Count__c &gt; 0
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage>ACA and Medicare cannot both be actively pursued on the same Opportunity. Supersede the existing line or use a separate Opportunity. Ancillary products may accompany either.</errorMessage>
+</ValidationRule>

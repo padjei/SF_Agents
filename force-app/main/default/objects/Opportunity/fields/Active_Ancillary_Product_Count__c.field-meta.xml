@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Ancillary_Product_Count__c</fullName>
+    <description>Counts only Active Ancillary product lines. Ancillary is compatible with both ACA and Medicare, so this count is not used by Family_Compatibility; it feeds the has-a-product gate on entering Quoted and reports ancillary attachment. Excludes Superseded and Not Pursued lines so product-change history does not block a legitimate switch.</description>
+    <label>Active Ancillary Product Count</label>
+    <summaryFilterItems>
+        <field>OpportunityLineItem.Product_Family__c</field>
+        <operation>equals</operation>
+        <value>Ancillary</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>OpportunityLineItem.Line_Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </summaryFilterItems>
+    <summaryForeignKey>OpportunityLineItem.OpportunityId</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <type>Summary</type>
+</CustomField>

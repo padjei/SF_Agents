@@ -84,14 +84,14 @@
             <name>Both_Ancillary</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Product_Category__c</leftValueReference>
+                <leftValueReference>$Record.Product_Family__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Ancillary</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>Loop_Lines.Product_Category__c</leftValueReference>
+                <leftValueReference>Loop_Lines.Product_Family__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Ancillary</stringValue>
@@ -153,7 +153,7 @@
             <label>Compatible</label>
         </rules>
     </decisions>
-    <description>Enforces two product rules on Opportunity Product. First, the same product cannot appear twice as an active line on one Opportunity. Second, two ancillary products can only sit together if the pair is listed in Ancillary_Compatibility__mdt. Runs after the stamping flow (trigger order 20) so Product_Category__c and Product_Code__c are populated on the incoming record.</description>
+    <description>Enforces two product rules on Opportunity Product. First, the same product cannot appear twice as an active line on one Opportunity. Second, two ancillary products can only sit together if the pair is listed in Ancillary_Compatibility__mdt. Runs after the stamping flow (trigger order 20) so Product_Family__c and Product_Code__c are populated on the incoming record.</description>
     <environments>Default</environments>
     <interviewLabel>Opportunity Product - Validate {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Opportunity Product - Validate</label>
@@ -254,7 +254,7 @@
         <object>OpportunityLineItem</object>
         <queriedFields>Id</queriedFields>
         <queriedFields>Product2Id</queriedFields>
-        <queriedFields>Product_Category__c</queriedFields>
+        <queriedFields>Product_Family__c</queriedFields>
         <queriedFields>Product_Code__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>

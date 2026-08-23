@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Original_Intake__c</fullName>
+    <label>Original Intake</label>
+    <type>Lookup</type>
+    <referenceTo>Intake__c</referenceTo>
+    <relationshipLabel>Leads (Original Intake)</relationshipLabel>
+    <relationshipName>Leads_Original_Intake</relationshipName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <description>First Intake that created this Lead. Set once at creation; preserves first-touch attribution.</description>
+</CustomField>

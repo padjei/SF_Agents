@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opp_Type_vs_Carrier_Ttype</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    $User.Id &lt;&gt; &quot;005fn000000qk8RAAQ&quot;,
+    NOT(ISBLANK(Carrier_Lookup__c)),
+    TEXT(Type) &lt;&gt; TEXT(Carrier_Lookup__r.Category__c),
+    TEXT(Type) &lt;&gt; &quot;Ancillary&quot;,
+    TEXT(Type) &lt;&gt; &quot;Other&quot;
+)</errorConditionFormula>
+    <errorMessage>Opportunity Type doesn&apos;t match Carrier Selected, please update.</errorMessage>
+</ValidationRule>

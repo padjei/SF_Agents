@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ACA_Medicare_Exclusivity</fullName>
-    <active>true</active>
+    <active>false</active>
     <description>ACA and Medicare cannot both be actively pursued on the same Opportunity. Roll-up counts on Opportunity are evaluated before this record is included, so a non-zero opposing count means a conflict.</description>
     <errorConditionFormula>OR(
   AND(
-    ISPICKVAL(Product_Category__c, "Medicare"),
+    ISPICKVAL(Product_Family__c, "Medicare"),
     Opportunity.Active_ACA_Product_Count__c &gt; 0
   ),
   AND(
-    ISPICKVAL(Product_Category__c, "ACA"),
+    ISPICKVAL(Product_Family__c, "ACA"),
     Opportunity.Active_Medicare_Product_Count__c &gt; 0
   )
 )</errorConditionFormula>

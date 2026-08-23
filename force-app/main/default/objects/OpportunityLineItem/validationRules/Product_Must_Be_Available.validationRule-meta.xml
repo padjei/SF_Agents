@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Must_Be_Available</fullName>
+    <active>true</active>
+    <description>Stops a retired or out-of-window plan being chosen for new activity. Fires only on insert of an Active line, so historical lines keep their product and can still be superseded or edited after the plan is withdrawn.</description>
+    <errorConditionFormula>AND(
+  ISNEW(),
+  ISPICKVAL(Line_Status__c, "Active"),
+  OR(
+    NOT(Product2.IsActive),
+    AND(
+      NOT(ISBLANK(Product2.Available_From__c)),
+      TODAY() &lt; Product2.Available_From__c
+    ),
+    AND(
+      NOT(ISBLANK(Product2.Available_To__c)),
+      TODAY() &gt; Product2.Available_To__c
+    )
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Product2Id</errorDisplayField>
+    <errorMessage>This plan is not available for new activity. It is either inactive or outside its availability dates. Choose a currently offered plan.</errorMessage>
+</ValidationRule>

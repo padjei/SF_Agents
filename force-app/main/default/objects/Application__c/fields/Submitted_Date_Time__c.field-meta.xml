@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submitted_Date_Time__c</fullName>
+    <description>When the application was filed. Replaces the date-only Submitted_Date__c: a timestamp is needed because same-day resubmissions and replacements have to be ordered, and because Outcome Date is compared against it. Blank means the application is still in progress - this field, not the outcome value, is what says whether an application has been submitted.</description>
+    <inlineHelpText>When this application was actually submitted. Leave blank while it is still in progress.</inlineHelpText>
+    <label>Submitted Date/Time</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>DateTime</type>
+</CustomField>
